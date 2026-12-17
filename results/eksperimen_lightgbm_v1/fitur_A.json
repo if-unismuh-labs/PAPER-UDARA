@@ -1,0 +1,23 @@
+[
+ "y_tepi_kiri",
+ "y_tepi_kanan",
+ "li",
+ "pra_rata6",
+ "pra_maks6",
+ "pra_kemiringan6",
+ "pra_n_valid6",
+ "pasca_rata6",
+ "pasca_maks6",
+ "pasca_kemiringan6",
+ "pasca_n_valid6",
+ "k_jam",
+ "sisa_jam",
+ "L_jam",
+ "posisi_rel",
+ "jam_lokal_sin",
+ "jam_lokal_cos",
+ "hari_minggu_sin",
+ "hari_minggu_cos",
+ "musim_sin",
+ "musim_cos"
+]

@@ -1,0 +1,38 @@
+{
+  "A": {
+    "kandidat": 4,
+    "max_depth": 10,
+    "min_child_weight": 100,
+    "reg_lambda": 1.0,
+    "iterasi": 46,
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cpu",
+    "nthread": 16,
+    "seed": 20261217,
+    "learning_rate": 0.05,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "max_bin": 256,
+    "disable_default_eval_metric": 1,
+    "verbosity": 0
+  },
+  "B": {
+    "kandidat": 4,
+    "max_depth": 10,
+    "min_child_weight": 100,
+    "reg_lambda": 1.0,
+    "iterasi": 186,
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cpu",
+    "nthread": 16,
+    "seed": 20261217,
+    "learning_rate": 0.05,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "max_bin": 256,
+    "disable_default_eval_metric": 1,
+    "verbosity": 0
+  }
+}

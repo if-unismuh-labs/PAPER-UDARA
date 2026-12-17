@@ -1,0 +1,26 @@
+konfigurasi results/eksperimen_lightgbm_v1/konfigurasi.json 8487a5c0e5e3c060882033c9c47cef0d1242c1de4cbab7ea2600b7e1dce4543e
+latih episode_geser: 468,390 baris, sha256 2f24b1db1c3c69a8
+latih acak: 851,040 baris, sha256 054f3390be37bd13
+latih kontrol: 850,548 baris, sha256 12b1331daa1348b6
+latih: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+validasi: 499,356 jam (protokol 322,758 pada 23,545 blok, kontrol 176,598)
+  A k0 {'objective': 'regression', 'num_leaves': 63, 'min_data_in_leaf': 100} -> iter 158/358  MAE rata blok 13.5092  (11 s)
+  A k1 {'objective': 'regression', 'num_leaves': 63, 'min_data_in_leaf': 1000} -> iter 109/309  MAE rata blok 13.3824  (12 s)
+  A k2 {'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 100} -> iter 53/253  MAE rata blok 13.4203  (18 s)
+  A k3 {'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 1000} -> iter 93/293  MAE rata blok 13.2229  (19 s)
+  A k4 {'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 100} -> iter 109/309  MAE rata blok 13.9536  (18 s)
+  A k5 {'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 1000} -> iter 493/693  MAE rata blok 13.9207  (38 s)
+  A k6 {'objective': 'regression_l1', 'num_leaves': 255, 'min_data_in_leaf': 100} -> iter 86/286  MAE rata blok 13.7908  (20 s)
+  A k7 {'objective': 'regression_l1', 'num_leaves': 255, 'min_data_in_leaf': 1000} -> iter 87/287  MAE rata blok 13.7926  (20 s)
+A: kandidat terpilih k3 {'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 1000}, iterasi 93
+  B k0 {'objective': 'regression', 'num_leaves': 63, 'min_data_in_leaf': 100} -> iter 320/520  MAE rata blok 8.6640  (23 s)
+  B k1 {'objective': 'regression', 'num_leaves': 63, 'min_data_in_leaf': 1000} -> iter 325/525  MAE rata blok 8.6082  (25 s)
+  B k2 {'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 100} -> iter 235/435  MAE rata blok 8.6178  (26 s)
+  B k3 {'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 1000} -> iter 141/341  MAE rata blok 8.5247  (29 s)
+  B k4 {'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 100} -> iter 2736/2936  MAE rata blok 8.4745  (193 s)
+  B k5 {'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 1000} -> iter 2110/2311  MAE rata blok 8.5421  (155 s)
+  B k6 {'objective': 'regression_l1', 'num_leaves': 255, 'min_data_in_leaf': 100} -> iter 657/867  MAE rata blok 8.4899  (75 s)
+  B k7 {'objective': 'regression_l1', 'num_leaves': 255, 'min_data_in_leaf': 1000} -> iter 1030/1232  MAE rata blok 8.4842  (112 s)
+B: kandidat terpilih k4 {'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 100}, iterasi 2736
+A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+B: reproduksi model dimuat ulang, selisih maksimum = 0.0

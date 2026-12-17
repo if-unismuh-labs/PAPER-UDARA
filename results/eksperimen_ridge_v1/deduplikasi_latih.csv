@@ -1,0 +1,8 @@
+periode,kombinasi_sumber,kunci_jam,salinan_berlebih
+latih,acak+kontrol,1866,1866.0
+latih,acak+episode_geser,906,906.0
+latih,episode_geser+episode_geser,906,906.0
+validasi,protokol (antarentri),1842,1842.0
+validasi,kontrol (antarentri),0,0.0
+latih,TOTAL sebelum,2169978,
+latih,TOTAL sesudah,2166300,

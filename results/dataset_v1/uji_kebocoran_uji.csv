@@ -1,0 +1,28 @@
+periode,r_km,jenis_blok,uji,lulus,detail
+-,-,-,U8_kolom_terlarang,True,irisan=[]
+uji,50,-,U7_pasangan_putus,True,bocor=[]
+uji,50,kontrol,U4_kunci_baris,True,"entri=31,412; baris=439,434"
+uji,50,kontrol,U5_batas_split,True,t_gmt 2024-01-01 01:00:00 .. 2025-12-31 22:00:00
+uji,50,kontrol,U6_syarat_11,True,min tet_n_valid=3
+uji,50,kontrol,U1_perturbasi_target,True,blok diuji=410; gagal=0
+uji,50,kontrol,U2_perturbasi_tetangga,True,blok diuji=410; gagal=0
+uji,50,kontrol,U3_rekomputasi,True,blok diuji=410; gagal=0
+uji,50,protokol,U4_kunci_baris,True,"entri=35,577; baris=489,702"
+uji,50,protokol,U5_batas_split,True,t_gmt 2024-01-01 01:00:00 .. 2025-12-31 21:00:00
+uji,50,protokol,U6_syarat_11,True,min tet_n_valid=3
+uji,50,protokol,U1_perturbasi_target,True,blok diuji=410; gagal=0
+uji,50,protokol,U2_perturbasi_tetangga,True,blok diuji=410; gagal=0
+uji,50,protokol,U3_rekomputasi,True,blok diuji=410; gagal=0
+uji,100,-,U7_pasangan_putus,True,bocor=[]
+uji,100,kontrol,U4_kunci_baris,True,"entri=48,199; baris=674,262"
+uji,100,kontrol,U5_batas_split,True,t_gmt 2024-01-01 01:00:00 .. 2025-12-31 22:00:00
+uji,100,kontrol,U6_syarat_11,True,min tet_n_valid=3
+uji,100,kontrol,U1_perturbasi_target,True,blok diuji=410; gagal=0
+uji,100,kontrol,U2_perturbasi_tetangga,True,blok diuji=410; gagal=0
+uji,100,kontrol,U3_rekomputasi,True,blok diuji=410; gagal=0
+uji,100,protokol,U4_kunci_baris,True,"entri=54,047; baris=742,008"
+uji,100,protokol,U5_batas_split,True,t_gmt 2024-01-01 01:00:00 .. 2025-12-31 21:00:00
+uji,100,protokol,U6_syarat_11,True,min tet_n_valid=3
+uji,100,protokol,U1_perturbasi_target,True,blok diuji=410; gagal=0
+uji,100,protokol,U2_perturbasi_tetangga,True,blok diuji=410; gagal=0
+uji,100,protokol,U3_rekomputasi,True,blok diuji=410; gagal=0

@@ -1,0 +1,35 @@
+{
+  "eksperimen": "xgboost_v1",
+  "ditulis": "2026-12-17, sebelum fit pertama",
+  "versi_xgboost": "3.4.1",
+  "radius_km": 50,
+  "data": "identik dengan eksperimen Ridge/LightGBM: latih 2016-2022 (episode_geser + acak + kontrol), dedup (block_id, t_gmt) -> 2.166.300 baris, diurutkan menurut (block_id, t_gmt); validasi 2023 protokol + kontrol; uji 2024-2025 tidak dibaca",
+  "n_baris_latih_wajib": 2166300,
+  "fitur": "kamus_fitur.csv v5: A = 21, B = 39; urutan kolom = urutan kamus; kunci baris A dan B identik (diperiksa)",
+  "target": "y_resid_li; y_hat = li + prediksi residual",
+  "praproses": "tidak ada; NaN ditangani native (missing = NaN)",
+  "seed": 20261217,
+  "parameter_tetap": {
+    "objective": "reg:squarederror", "tree_method": "hist", "device": "cpu", "nthread": 16,
+    "seed": 20261217, "learning_rate": 0.05, "subsample": 1.0, "colsample_bytree": 0.8,
+    "max_bin": 256, "disable_default_eval_metric": 1, "verbosity": 0
+  },
+  "ruang_pencarian": {
+    "max_depth": [6, 10],
+    "min_child_weight": [100, 1000],
+    "reg_lambda": [1.0, 10.0]
+  },
+  "anggaran_tuning": "grid penuh 2 x 2 x 2 = 8 kandidat, sama untuk A dan B",
+  "iterasi_maksimum": 4000,
+  "early_stopping": {
+    "metrik": "MAE rata-rata per blok fisik unik pada blok episode validasi (23.545 blok; tiap blok berbobot setara: MAE dihitung per blok lalu dirata-rata), custom_metric tiap iterasi",
+    "kesabaran": 200
+  },
+  "aturan_pemilihan": {
+    "iterasi_dalam_kandidat": "iterasi PALING AWAL yang skornya (dibulatkan 4 desimal, ug/m3) sama dengan skor bulat minimum dalam riwayat kandidat",
+    "antarkandidat": "skor bulat 4 desimal minimum",
+    "aturan_seri_berurutan": ["max_depth lebih kecil", "min_child_weight lebih besar", "reg_lambda lebih besar", "jumlah iterasi lebih sedikit"],
+    "berlaku_untuk": ["A", "B"]
+  },
+  "evaluasi": "scripts/31_evaluasi_prediksi.py atas prediksi gabungan 8 metode (LI, IDW, RidgeA/B, LGBMA/B hasil tuning, XGBA/B)"
+}

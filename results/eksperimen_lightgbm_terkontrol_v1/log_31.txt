@@ -1,0 +1,80 @@
+                       metrik                             unit_1   n_1          unit_2         n_2
+     MAE/RMSE per jam (utama)           blok fisik unik protokol 23545             jam 322758.0000
+MAE/RMSE per jam blok kontrol                       blok kontrol 12619             jam 176598.0000
+   puncak per episode (utama) episode unik dengan >=1 entri xi=1  2761      entri xi=1  22272.0000
+     puncak per episode lokal                            episode   971      entri xi=1   7896.0000
+  puncak per episode regional                            episode  1790      entri xi=1  14376.0000
+ puncak per entri (pelengkap)                         entri xi=1 22272 entri L/R total  23632.0000
+     sensitivitas y_maks_blok                    blok fisik unik 23545               -         NaN
+            alarm palsu (FAR)                       blok kontrol 12619         stasiun    390.0000
+
+                             0        1
+metode                 LGBM93A  LGBM93B
+MAE_rata_blok          13.2229   8.5484
+RMSE_rata_blok         16.9541  11.4093
+E_mag_ep               25.1561  16.0290
+bias_ep               -23.8313 -12.4467
+E_time_ep               3.3749   1.8327
+E_dur_ep                2.9723   1.6828
+MR_ep                   0.3096   0.1462
+E_mag_ep_lokal         25.4312  21.9911
+MR_ep_lokal             0.4921   0.3841
+E_mag_ep_regional      25.0068  12.7948
+MR_ep_regional          0.2106   0.0171
+E_mag_entri            26.0736  16.3750
+MR_entri                0.3205   0.1505
+n_alarm_palsu               54       30
+FAR                     0.0043   0.0024
+FAR_persen              0.4279   0.2377
+MAE_rata_blok_kontrol   2.5093   1.8606
+
+ model     tipe   metrik  n_episode  n_entri   rata_A   rata_B  selisih_rata_A_min_B  selisih_median_A_min_B  porsi_B_lebih_kecil  porsi_seri  porsi_A_lebih_kecil
+LGBM93    semua    E_mag       2761    22272  25.1561  16.0290                9.1271                  4.6361               0.8432      0.0000               0.1568
+LGBM93    semua bias_mag       2761    22272 -23.8313 -12.4467              -11.3846                 -5.8773               0.1518      0.0000               0.8482
+LGBM93    semua   E_time       2761    22272   3.3749   1.8327                1.5421                  1.3333               0.7780      0.0388               0.1833
+LGBM93    semua    E_dur       2761    22272   2.9723   1.6828                1.2895                  1.0000               0.7171      0.1025               0.1804
+LGBM93    semua terlewat       2761    22272   0.3096   0.1462                0.1635                  0.1111               0.5255      0.4009               0.0735
+LGBM93    lokal    E_mag        971     7896  25.4312  21.9911                3.4401                  2.1429               0.7343      0.0000               0.2657
+LGBM93    lokal bias_mag        971     7896 -24.4488 -20.6270               -3.8218                 -2.0799               0.2904      0.0000               0.7096
+LGBM93    lokal   E_time        971     7896   2.9948   2.2576                0.7372                  0.5556               0.6426      0.0566               0.3007
+LGBM93    lokal    E_dur        971     7896   2.9140   2.5770                0.3370                  0.1111               0.5242      0.1370               0.3388
+LGBM93    lokal terlewat        971     7896   0.4921   0.3841                0.1080                  0.0000               0.4336      0.3718               0.1946
+LGBM93 regional    E_mag       1790    14376  25.0068  12.7948               12.2120                  6.8976               0.9022      0.0000               0.0978
+LGBM93 regional bias_mag       1790    14376 -23.4963  -8.0092              -15.4871                 -9.0906               0.0765      0.0000               0.9235
+LGBM93 regional   E_time       1790    14376   3.5811   1.6023                1.9788                  2.0000               0.8514      0.0291               0.1196
+LGBM93 regional    E_dur       1790    14376   3.0039   1.1977                1.8063                  1.6905               0.8218      0.0838               0.0944
+LGBM93 regional terlewat       1790    14376   0.2106   0.0171                0.1936                  0.1111               0.5754      0.4168               0.0078
+
+Empty DataFrame
+Columns: []
+Index: []
+
+{
+ "prediksi": "results/eksperimen_lightgbm_terkontrol_v1/prediksi_validasi_r50.parquet",
+ "sha256_prediksi": "0db81bad6b40a2c47df932eb36e64dd96e880f4becf3a13238ca30a9a4964d2e",
+ "skrip_evaluasi": "scripts/evaluasi_puncak.py",
+ "sha256_skrip_evaluasi_aktual": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+ "sha256_v4_par7": "4527ff6075c2708f53b285f840ea0b6e45d79ef80410e0280203f3e992495a77",
+ "sha256_v5_adendum_par8": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+ "cocok_v4": false,
+ "cocok_v5_adendum": true,
+ "asal_versi": "jelas: identik dengan hash adendum v5 \u00a78",
+ "dampak_pada_fungsi_metrik": "belum terverifikasi: adendum v5 \u00a78 menyatakan perubahan hanya menambah periode uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi v4 (4527ff\u2026) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang kedua tambahan itu tidak menghasilkan hash v4",
+ "status_metrik_bergantung_skrip_evaluasi": "sementara",
+ "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
+ "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
+ "sha256_skrip_31": "5af96434e5711bc614ff46086421c042113768cd736a1dbe92cd685fb7d8d41c",
+ "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+ "sha256_data": {
+  "r50_protokol.parquet": "68f9d8681ace2abcac6319940de8ac266c6de00b95bbee2473fb9b8f8af67112",
+  "r50_kontrol.parquet": "bb374ff3265023c198ffcd53221f46be5b22319a3ddae576a629a26d5c2d7cc5"
+ },
+ "metode": [
+  "LGBM93A",
+  "LGBM93B"
+ ],
+ "catatan": {
+  "metrik_per_jam.csv": "tidak (dihitung di skrip 31)",
+  "perbandingan_utama.csv": "ya (kolom puncak dan FAR)"
+ }
+}

@@ -1,0 +1,26 @@
+konfigurasi b96472ed74c86d27a7e212674d40b6e2ca1b51559c20f28e5a123c7b162404e1
+latih episode_geser: 468,390 baris, sha256 2f24b1db1c3c69a8
+latih acak: 851,040 baris, sha256 054f3390be37bd13
+latih kontrol: 850,548 baris, sha256 12b1331daa1348b6
+latih: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+  A k0 {'max_depth': 6, 'min_child_weight': 100, 'reg_lambda': 1.0} -> iter 43/243  MAE rata blok 13.7658  (14 s)
+  A k1 {'max_depth': 6, 'min_child_weight': 100, 'reg_lambda': 10.0} -> iter 44/244  MAE rata blok 13.6808  (14 s)
+  A k2 {'max_depth': 6, 'min_child_weight': 1000, 'reg_lambda': 1.0} -> iter 82/282  MAE rata blok 13.6122  (16 s)
+  A k3 {'max_depth': 6, 'min_child_weight': 1000, 'reg_lambda': 10.0} -> iter 79/279  MAE rata blok 13.6077  (16 s)
+  A k4 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0} -> iter 46/246  MAE rata blok 13.4586  (23 s)
+  A k5 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 10.0} -> iter 46/246  MAE rata blok 13.4781  (20 s)
+  A k6 {'max_depth': 10, 'min_child_weight': 1000, 'reg_lambda': 1.0} -> iter 49/249  MAE rata blok 13.5693  (18 s)
+  A k7 {'max_depth': 10, 'min_child_weight': 1000, 'reg_lambda': 10.0} -> iter 49/249  MAE rata blok 13.5849  (19 s)
+A: kandidat terpilih k4 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0}, iterasi 46
+  B k0 {'max_depth': 6, 'min_child_weight': 100, 'reg_lambda': 1.0} -> iter 319/519  MAE rata blok 8.7002  (40 s)
+  B k1 {'max_depth': 6, 'min_child_weight': 100, 'reg_lambda': 10.0} -> iter 315/515  MAE rata blok 8.6981  (41 s)
+  B k2 {'max_depth': 6, 'min_child_weight': 1000, 'reg_lambda': 1.0} -> iter 516/716  MAE rata blok 8.7174  (54 s)
+  B k3 {'max_depth': 6, 'min_child_weight': 1000, 'reg_lambda': 10.0} -> iter 556/756  MAE rata blok 8.6977  (56 s)
+  B k4 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0} -> iter 186/386  MAE rata blok 8.6143  (41 s)
+  B k5 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 10.0} -> iter 174/375  MAE rata blok 8.6297  (40 s)
+  B k6 {'max_depth': 10, 'min_child_weight': 1000, 'reg_lambda': 1.0} -> iter 263/463  MAE rata blok 8.6448  (43 s)
+  B k7 {'max_depth': 10, 'min_child_weight': 1000, 'reg_lambda': 10.0} -> iter 223/429  MAE rata blok 8.6304  (40 s)
+B: kandidat terpilih k4 {'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0}, iterasi 186
+kunci baris latih A = B: sha256 42de36bd487f5097cb04adc4113123e3d6a6d98068834bf6296f1dc9fa80c884
+A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+B: reproduksi model dimuat ulang, selisih maksimum = 0.0

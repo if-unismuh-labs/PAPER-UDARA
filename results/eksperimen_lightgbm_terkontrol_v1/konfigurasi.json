@@ -1,0 +1,20 @@
+{
+  "eksperimen": "lightgbm_terkontrol_v1",
+  "ditulis": "2026-12-17, sebelum fit",
+  "tujuan": "perbandingan A vs B dengan hiperparameter identik; satu-satunya perbedaan = daftar fitur (21 vs 39)",
+  "acuan": "results/eksperimen_lightgbm_v1/model_lgbm_A.txt (kandidat A k3 terpilih)",
+  "parameter": {
+    "objective": "regression", "num_leaves": 255, "min_data_in_leaf": 1000, "num_boost_round": 93,
+    "learning_rate": 0.05, "feature_fraction": 0.8, "bagging_fraction": 1.0, "bagging_freq": 0,
+    "lambda_l2": 1.0, "max_bin": 255, "max_depth": -1, "num_threads": 16, "deterministic": true,
+    "force_row_wise": true, "seed": 20261217, "verbosity": -1, "metric": "None"
+  },
+  "tuning": "tidak ada; tanpa early stopping; tepat 93 iterasi",
+  "pemakaian_ulang": {
+    "A": "model_lgbm_A.txt dipakai ulang (93 pohon, parameter cocok)",
+    "B": "model_lgbm_B.txt tidak cocok (regression_l1, 63 leaves); kandidat B k3 (L2, 255, 1000) tidak disimpan -> dilatih ulang 93 iterasi"
+  },
+  "cek_silang": "skor MAE rata blok episode B pada iterasi 93 harus sama dengan riwayat_iterasi.parquet (B, kandidat 3, iterasi 93)",
+  "data": "identik dengan eksperimen Ridge/LightGBM: 2.166.300 baris latih 2016-2022, validasi 2023 protokol + kontrol, r = 50 km",
+  "catatan": "feature_fraction 0.8 berlaku pada jumlah fitur masing-masing (21 vs 39) - bagian dari perbedaan daftar fitur"
+}

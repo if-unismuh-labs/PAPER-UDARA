@@ -1,0 +1,54 @@
+nama_kolom,peran,konfigurasi,kelompok,definisi,jam_sumber,nilai_kosong,catatan_kebocoran
+block_id,kunci,-,identitas,site_id|s0|L (sama untuk A dan B),-,tidak,bukan fitur
+site_id,kunci,-,identitas,kode lokasi target,-,tidak,bukan fitur
+r_km,kunci,-,identitas,radius tetangga (50 utama; 100 sensitivitas),-,tidak,bukan fitur
+periode,kunci,-,identitas,latih / validasi / uji,-,tidak,bukan fitur
+jenis_blok,kunci,-,identitas,episode_protokol / episode_geser / kontrol / acak,-,tidak,bukan fitur; dipakai memilih baris latih (D2c)
+t_gmt,kunci,-,identitas,jam GMT dari baris (jam tersembunyi),-,tidak,bukan fitur
+y,target,-,target,nilai observasi target pada jam t (ug/m3),t (di dalam blok),tidak,HANYA target; tidak pernah masuk fitur
+y_resid_li,target,-,target,y - li (target model sesuai D4),t (di dalam blok),tidak,HANYA target
+episode_id,evaluasi,-,evaluasi,episode asal blok (kosong untuk kontrol/acak),-,ya,dilarang sebagai fitur
+tipe,evaluasi,-,evaluasi,lokal / regional / indeterminate,-,ya,dilarang sebagai fitur (memakai data target di dalam blok)
+posisi,evaluasi,-,evaluasi,puncak_akhir / puncak_tengah / puncak_awal (atau acak untuk episode_geser),-,ya,dilarang sebagai fitur
+i_puncak,evaluasi,-,evaluasi,indeks jam puncak di dalam blok,-,ya,dilarang sebagai fitur
+xi,evaluasi,-,evaluasi,indikator sampel utama pemulihan puncak (persamaan 12),-,ya,dilarang sebagai fitur
+y_maks_blok,evaluasi,-,evaluasi,maksimum observasi di dalam blok (acuan sensitivitas),-,ya,dilarang sebagai fitur
+y_tepi_kiri,fitur,A,tepi blok,y pada jam tau-1,tau-1,tidak (dijamin valid),aman
+y_tepi_kanan,fitur,A,tepi blok,y pada jam tau+L,tau+L,tidak (dijamin valid),aman
+li,fitur,A,interpolasi linear,y_tepi_kiri + (k+1)/(L+1) * (y_tepi_kanan - y_tepi_kiri),"tau-1, tau+L",tidak,aman; juga dasar target y_resid_li
+pra_rata6,fitur,A,konteks sebelum,rata-rata y valid pada [tau-6 .. tau-1],tau-6 .. tau-1,ya bila 0 jam valid,tidak boleh melewati batas split
+pra_maks6,fitur,A,konteks sebelum,maksimum y valid pada [tau-6 .. tau-1],tau-6 .. tau-1,ya,tidak boleh melewati batas split
+pra_kemiringan6,fitur,A,konteks sebelum,kemiringan OLS y terhadap jam pada [tau-6 .. tau-1] (ug/m3 per jam; butuh >=2 jam valid),tau-6 .. tau-1,ya,tidak boleh melewati batas split
+pra_n_valid6,fitur,A,konteks sebelum,jumlah jam valid pada [tau-6 .. tau-1] (1..6),tau-6 .. tau-1,tidak,penanda kelengkapan konteks
+pasca_rata6,fitur,A,konteks sesudah,rata-rata y valid pada [tau+L .. tau+L+5],tau+L .. tau+L+5,ya,retrospektif sah; tidak boleh melewati batas split
+pasca_maks6,fitur,A,konteks sesudah,maksimum y valid pada [tau+L .. tau+L+5],tau+L .. tau+L+5,ya,sama
+pasca_kemiringan6,fitur,A,konteks sesudah,kemiringan OLS y pada [tau+L .. tau+L+5] (butuh >=2 jam valid),tau+L .. tau+L+5,ya,sama
+pasca_n_valid6,fitur,A,konteks sesudah,jumlah jam valid pada [tau+L .. tau+L+5] (1..6),tau+L .. tau+L+5,tidak,penanda kelengkapan konteks
+k_jam,fitur,A,posisi,t - tau (0 .. L-1),-,tidak,aman (posisi terhadap TEPI; bukan terhadap puncak)
+sisa_jam,fitur,A,posisi,L - 1 - k_jam,-,tidak,aman
+L_jam,fitur,A,posisi,panjang blok (6/12/24),-,tidak,aman (panjang gangguan diketahui pada gangguan nyata)
+posisi_rel,fitur,A,posisi,(k_jam + 0.5) / L,-,tidak,aman
+jam_lokal_sin,fitur,A,kalender,sin(2 pi h/24); h = jam waktu standar lokal = jam GMT + GMT Offset (metadata situs EPA),-,tidak,aman
+jam_lokal_cos,fitur,A,kalender,cos(2 pi h/24),-,tidak,aman
+hari_minggu_sin,fitur,A,kalender,sin(2 pi w/7); w = hari dalam minggu waktu lokal,-,tidak,aman
+hari_minggu_cos,fitur,A,kalender,cos(2 pi w/7),-,tidak,aman
+musim_sin,fitur,A,kalender,sin(2 pi doy/365.25); doy = hari dalam tahun waktu lokal,-,tidak,aman
+musim_cos,fitur,A,kalender,cos(2 pi doy/365.25),-,tidak,aman
+tet_idw,fitur,B,ringkasan serentak,IDW beta=2 atas tetangga dalam r yang valid pada jam t (persamaan 14),t (tetangga),tidak (>=3 dijamin pada blok layak),tetangga dari 7 pasangan putus dikecualikan
+tet_median,fitur,B,ringkasan serentak,median x_j pada jam t,t (tetangga),tidak,sama
+tet_maks,fitur,B,ringkasan serentak,maksimum x_j pada jam t,t (tetangga),tidak,sama
+tet_min,fitur,B,ringkasan serentak,minimum x_j pada jam t,t (tetangga),tidak,sama
+tet_sd,fitur,B,ringkasan serentak,simpangan baku x_j pada jam t,t (tetangga),tidak,sama
+tet_n_valid,fitur,B,ringkasan serentak,jumlah tetangga valid pada jam t,t (tetangga),tidak,sama
+tet_porsi_ge_theta,fitur,B,status ambang,porsi tetangga valid dengan x_j >= 35.5 pada jam t,t (tetangga),tidak,memakai data tetangga saja (bukan label episode target)
+tet_delta_kiri_idw,fitur,B,perubahan relatif tepi,rata-rata berbobot D^-2 dari (x_j(t) - x_j(tau-1)) atas tetangga valid pada t dan tau-1,"t, tau-1 (tetangga)",ya bila tidak ada tetangga valid di keduanya,sama
+tet_delta_kanan_idw,fitur,B,perubahan relatif tepi,rata-rata berbobot D^-2 dari (x_j(t) - x_j(tau+L)),"t, tau+L (tetangga)",ya,sama
+tet_lograsio_kiri_idw,fitur,B,perubahan relatif tepi,rata-rata berbobot D^-2 dari log((max(x_j(t),0)+1)/(max(x_j(tau-1),0)+1)),"t, tau-1 (tetangga)",ya,sama
+tet_lograsio_kanan_idw,fitur,B,perubahan relatif tepi,rata-rata berbobot D^-2 dari log((max(x_j(t),0)+1)/(max(x_j(tau+L),0)+1)),"t, tau+L (tetangga)",ya,sama
+tet_anomali_li_idw,fitur,B,perubahan relatif tepi,rata-rata berbobot D^-2 dari (x_j(t) - li_j(t)); li_j = interpolasi linear tetangga j antara tau-1 dan tau+L,"t, tau-1, tau+L (tetangga)",ya,sama
+tet1_nilai,fitur,B,tetangga terdekat,nilai tetangga terdekat yang valid pada jam t,t (tetangga),tidak (>=3 dijamin),sama
+tet1_jarak,fitur,B,tetangga terdekat,jarak tetangga tersebut (km),-,tidak,sama
+tet2_nilai,fitur,B,tetangga terdekat,nilai tetangga terdekat ke-2 yang valid pada jam t,t (tetangga),tidak,sama
+tet2_jarak,fitur,B,tetangga terdekat,jarak tetangga ke-2 (km),-,tidak,sama
+tet3_nilai,fitur,B,tetangga terdekat,nilai tetangga terdekat ke-3 yang valid pada jam t,t (tetangga),tidak,sama
+tet3_jarak,fitur,B,tetangga terdekat,jarak tetangga ke-3 (km),-,tidak,sama

@@ -1,0 +1,5 @@
+periode,r_km,jenis_blok,blok,blok_fisik_unik,stasiun,baris_jam,berkas
+uji,50,protokol,35577,35503,451,489702,r50_protokol.parquet
+uji,50,kontrol,31412,31412,495,439434,r50_kontrol.parquet
+uji,100,protokol,54047,53941,670,742008,r100_protokol.parquet
+uji,100,kontrol,48199,48199,744,674262,r100_kontrol.parquet

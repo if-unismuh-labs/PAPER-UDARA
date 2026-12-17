@@ -1,0 +1,38 @@
+{
+  "eksperimen": "lightgbm_v1",
+  "ditulis": "2026-12-17, sebelum fit pertama",
+  "versi_lightgbm": "4.7.0",
+  "protokol": ["results/kelayakan_v4/protokol_kelayakan_v4.md", "results/dataset_v1/protokol_dataset_v5.md"],
+  "radius_km": 50,
+  "data": "identik dengan results/eksperimen_ridge_v1/konfigurasi.json: latih 2016-2022 (episode_geser + acak + kontrol, tidak dibobot), dedup kunci (block_id, t_gmt) bila fitur+target identik -> 2.166.300 baris; validasi 2023 protokol + kontrol; uji 2024-2025 tidak dibaca",
+  "n_baris_latih_wajib": 2166300,
+  "fitur": "kamus_fitur.csv: A = 21 fitur, B = 39 fitur (A + 18 tetangga); urutan kolom = urutan kamus",
+  "target": "y_resid_li; prediksi PM2.5 = li + prediksi residual",
+  "praproses": "tidak ada imputasi/standardisasi: NaN ditangani native oleh LightGBM (use_missing=true)",
+  "seed": 20261217,
+  "parameter_tetap": {
+    "learning_rate": 0.05, "feature_fraction": 0.8, "bagging_fraction": 1.0, "bagging_freq": 0,
+    "lambda_l2": 1.0, "max_bin": 255, "max_depth": -1,
+    "num_threads": 16, "deterministic": true, "force_row_wise": true,
+    "seed": 20261217, "verbosity": -1, "metric": "None"
+  },
+  "ruang_pencarian": {
+    "objective": ["regression", "regression_l1"],
+    "num_leaves": [63, 255],
+    "min_data_in_leaf": [100, 1000]
+  },
+  "anggaran_tuning": "grid penuh 2 x 2 x 2 = 8 kandidat, sama untuk A dan B",
+  "iterasi_maksimum": 4000,
+  "early_stopping": {
+    "metrik": "MAE rata-rata per blok fisik unik pada blok episode validasi (r50_protokol, 23.545 blok), dihitung tiap iterasi lewat feval kustom (galat residual = galat konsentrasi karena li sama di kedua sisi)",
+    "kesabaran": 200,
+    "catatan": "metrik early stopping = metrik pemilihan model"
+  },
+  "aturan_pemilihan": {
+    "iterasi_dalam_kandidat": "iterasi PALING AWAL yang skornya (dibulatkan 4 desimal, ug/m3) sama dengan skor bulat minimum dalam riwayat kandidat",
+    "antarkandidat": "skor bulat 4 desimal minimum",
+    "aturan_seri_berurutan": ["num_leaves lebih kecil", "min_data_in_leaf lebih besar", "jumlah iterasi lebih sedikit", "objective 'regression' sebelum 'regression_l1'"],
+    "berlaku_untuk": ["A", "B"]
+  },
+  "evaluasi": "scripts/31_evaluasi_prediksi.py (logika sama dengan eksperimen Ridge), atas prediksi gabungan LI, IDW, RidgeA, RidgeB, LGBMA, LGBMB"
+}

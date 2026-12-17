@@ -1,0 +1,37 @@
+{
+  "eksperimen": "ridge_v1",
+  "ditulis": "2026-12-17, sebelum tuning dijalankan",
+  "protokol": ["results/kelayakan_v4/protokol_kelayakan_v4.md", "results/dataset_v1/protokol_dataset_v5.md"],
+  "radius_km": 50,
+  "data": {
+    "latih": {"periode": "2016-2022", "sumber": ["episode_geser", "acak", "kontrol"], "bobot_sumber": "tidak dibobot (D2)",
+              "deduplikasi": "kunci fisik (block_id, t_gmt); satu jam dihitung sekali bila fitur 39 kolom + y + y_resid_li identik; bila tidak identik -> skrip berhenti"},
+    "validasi": {"periode": "2023", "sumber": ["protokol", "kontrol"]},
+    "uji": "2024-2025 tidak dibaca"
+  },
+  "fitur": {
+    "sumber": "results/dataset_v1/kamus_fitur.csv (peran = fitur)",
+    "A": "21 fitur konfigurasi A",
+    "B": "39 fitur = A + 18 fitur tetangga",
+    "baris_sama_A_B": true
+  },
+  "target": "y_resid_li; prediksi PM2.5 = li + prediksi residual",
+  "pipeline": ["SimpleImputer(strategy='median')", "StandardScaler()", "Ridge(fit_intercept=True)"],
+  "fit_praproses": "hanya data latih (di dalam Pipeline)",
+  "tuning": {
+    "grid_alpha": [0.01, 0.0316227766, 0.1, 0.316227766, 1.0, 3.16227766, 10.0, 31.6227766, 100.0, 316.227766, 1000.0, 3162.27766, 10000.0, 31622.7766, 100000.0, 316227.766, 1000000.0],
+    "metrik_pemilihan": "MAE rata-rata per blok fisik unik pada blok episode validasi (r50_protokol, 23.545 blok), dalam ug/m3 konsentrasi (li + residual)",
+    "alasan_metrik": "protokol v4/v5 belum menetapkan metrik tuning (v4 §8); keputusan peneliti 17 Des 2026",
+    "arah": "minimum",
+    "aturan_seri": "skor dibulatkan ke 4 desimal (0,0001 ug/m3); bila beberapa alpha seri pada skor terbaik, pilih alpha TERBESAR (regularisasi paling kuat)",
+    "berlaku_untuk": ["A", "B"]
+  },
+  "evaluasi": {
+    "skrip": "scripts/31_evaluasi_prediksi.py (memakai scripts/evaluasi_puncak.py)",
+    "per_jam_utama": "rata-rata antarblok fisik (MAE, RMSE per blok lalu dirata-rata)",
+    "puncak_utama": "rata-rata skenario xi = 1 di dalam episode, lalu bobot setara antar-episode",
+    "puncak_pelengkap": "per entri xi = 1 (dapat ditelusuri ke baseline skrip 29)",
+    "alarm_palsu": "blok kontrol validasi, persamaan (20)",
+    "bootstrap": "2.000 replikasi berpasangan per klaster peristiwa BILA peta klaster tersedia; bila tidak, simpan pengenal + hasil berpasangan"
+  }
+}

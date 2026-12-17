@@ -1,0 +1,7 @@
+metrik,unit_penyebut,n,rujukan_v4
+"metrik per jam (MAE, RMSE)",blok layak fisik unik,23545,§1 no.3
+"metrik per jam (MAE, RMSE)",jam (blok fisik unik),322758,§1 no.3
+"pemulihan puncak utama (bias, E_mag, E_time, E_dur, MR)",entri xi = 1,22272,"pers. (12), (19)"
+entri keluar dari (12),entri xi = 0,1360,§2
+pemulihan puncak sensitivitas,"blok layak fisik unik, acuan y_maks_blok",23545,§1 no.4
+alarm palsu (FAR),blok kontrol |K_c|,12619,"pers. (20), §4"

@@ -1,0 +1,7 @@
+konfigurasi 2e69fd78838be7a9269c942c86704b83fa58b8c687c1d196b004f6cd69a2abbd
+latih episode_geser: 468,390 baris, sha256 2f24b1db1c3c69a8
+latih acak: 851,040 baris, sha256 054f3390be37bd13
+latih kontrol: 850,548 baris, sha256 12b1331daa1348b6
+latih: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+B dilatih 93 iterasi dalam 8.4 s
+cek silang B: skor ulang 8.54841828 vs riwayat tuning 8.54841828 (selisih 1.78e-15)

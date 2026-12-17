@@ -1,0 +1,11 @@
+periode,r_km,jenis_blok,blok,blok_fisik_unik,stasiun,baris_jam,berkas
+latih,50,episode_geser,34282,34232,367,468390,r50_episode_geser.parquet
+latih,50,acak,60838,60838,393,851040,r50_acak.parquet
+latih,50,kontrol,60805,60805,393,850548,r50_kontrol.parquet
+latih,100,episode_geser,57041,56936,603,782334,r100_episode_geser.parquet
+latih,100,acak,100648,100648,643,1408080,r100_acak.parquet
+latih,100,kontrol,100600,100600,643,1407276,r100_kontrol.parquet
+validasi,50,protokol,23632,23545,344,324600,r50_protokol.parquet
+validasi,50,kontrol,12619,12619,390,176598,r50_kontrol.parquet
+validasi,100,protokol,37270,37145,559,511932,r100_protokol.parquet
+validasi,100,kontrol,20833,20833,632,291498,r100_kontrol.parquet

@@ -1,0 +1,47 @@
+konfigurasi results/eksperimen_ridge_v1/konfigurasi.json d90573b5254350a1bfbe967ad7e54002fc6dbb62746d090c6ddf5edd730d6128
+latih episode_geser: 468,390 baris, 34,232 blok fisik, sha256 2f24b1db1c3c69a8
+latih acak: 851,040 baris, 60,838 blok fisik, sha256 054f3390be37bd13
+latih kontrol: 850,548 baris, 60,805 blok fisik, sha256 12b1331daa1348b6
+latih gabungan: 2,169,978 baris -> 2,166,300 setelah dedup (3,678 salinan identik dibuang)
+  sesudah dedup, baris dipertahankan dari acak: 850,134
+  sesudah dedup, baris dipertahankan dari episode_geser: 467,484
+  sesudah dedup, baris dipertahankan dari kontrol: 848,682
+validasi protokol: 324,600 baris entri -> 322,758 jam fisik unik (1,842 jam dipakai bersama >1 entri)
+validasi kontrol: 176,598 baris entri -> 176,598 jam fisik unik (0 jam dipakai bersama >1 entri)
+  A alpha=0.01         MAE rata blok = 14.611474  (3.7 s)
+  A alpha=0.0316228    MAE rata blok = 14.611474  (3.7 s)
+  A alpha=0.1          MAE rata blok = 14.611474  (3.7 s)
+  A alpha=0.316228     MAE rata blok = 14.611474  (3.6 s)
+  A alpha=1            MAE rata blok = 14.611475  (3.7 s)
+  A alpha=3.16228      MAE rata blok = 14.611475  (3.6 s)
+  A alpha=10           MAE rata blok = 14.611478  (3.7 s)
+  A alpha=31.6228      MAE rata blok = 14.611486  (3.7 s)
+  A alpha=100          MAE rata blok = 14.611510  (3.7 s)
+  A alpha=316.228      MAE rata blok = 14.611588  (3.6 s)
+  A alpha=1000         MAE rata blok = 14.611833  (3.7 s)
+  A alpha=3162.28      MAE rata blok = 14.612595  (3.7 s)
+  A alpha=10000        MAE rata blok = 14.614858  (3.6 s)
+  A alpha=31622.8      MAE rata blok = 14.620603  (3.7 s)
+  A alpha=100000       MAE rata blok = 14.629943  (3.6 s)
+  A alpha=316228       MAE rata blok = 14.632524  (3.6 s)
+  A alpha=1e+06        MAE rata blok = 14.619821  (3.6 s)
+A: alpha terpilih = 100 (alpha seri pada skor terbaik: [0.01, 0.0316227766, 0.1, 0.316227766, 1.0, 3.16227766, 10.0, 31.6227766, 100.0]); di tepi grid: False
+  B alpha=0.01         MAE rata blok = 9.190466  (8.0 s)
+  B alpha=0.0316228    MAE rata blok = 9.190466  (8.1 s)
+  B alpha=0.1          MAE rata blok = 9.190466  (8.0 s)
+  B alpha=0.316228     MAE rata blok = 9.190466  (8.0 s)
+  B alpha=1            MAE rata blok = 9.190466  (8.1 s)
+  B alpha=3.16228      MAE rata blok = 9.190465  (8.1 s)
+  B alpha=10           MAE rata blok = 9.190464  (8.0 s)
+  B alpha=31.6228      MAE rata blok = 9.190458  (8.0 s)
+  B alpha=100          MAE rata blok = 9.190439  (8.1 s)
+  B alpha=316.228      MAE rata blok = 9.190386  (8.1 s)
+  B alpha=1000         MAE rata blok = 9.190258  (8.0 s)
+  B alpha=3162.28      MAE rata blok = 9.190213  (8.0 s)
+  B alpha=10000        MAE rata blok = 9.192204  (8.0 s)
+  B alpha=31622.8      MAE rata blok = 9.205479  (8.0 s)
+  B alpha=100000       MAE rata blok = 9.256628  (8.1 s)
+  B alpha=316228       MAE rata blok = 9.383917  (8.0 s)
+  B alpha=1e+06        MAE rata blok = 9.593587  (8.0 s)
+B: alpha terpilih = 3162.28 (alpha seri pada skor terbaik: [3162.27766]); di tepi grid: False
+prediksi: 499,356 jam fisik unik (protokol 322,758, kontrol 176,598)

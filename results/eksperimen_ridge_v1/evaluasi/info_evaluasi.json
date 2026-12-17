@@ -1,0 +1,29 @@
+{
+  "prediksi": "results/eksperimen_ridge_v1/prediksi_validasi_r50.parquet",
+  "sha256_prediksi": "debcc2f163c1f3c7e34f8625bb95ccd2b5208ceb35b678d322cbf518a2a3aa27",
+  "skrip_evaluasi": "scripts/evaluasi_puncak.py",
+  "sha256_skrip_evaluasi_aktual": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+  "sha256_v4_par7": "4527ff6075c2708f53b285f840ea0b6e45d79ef80410e0280203f3e992495a77",
+  "sha256_v5_adendum_par8": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+  "cocok_v4": false,
+  "cocok_v5_adendum": true,
+  "status_metrik_bergantung_skrip_evaluasi": "sementara",
+  "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
+  "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
+  "sha256_skrip_31": "da9706ba445bc7b9ae63bf3ee04b9a991491bf1557809205f35bd95daddb33bf",
+  "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+  "sha256_data": {
+    "r50_protokol.parquet": "68f9d8681ace2abcac6319940de8ac266c6de00b95bbee2473fb9b8f8af67112",
+    "r50_kontrol.parquet": "bb374ff3265023c198ffcd53221f46be5b22319a3ddae576a629a26d5c2d7cc5"
+  },
+  "metode": [
+    "LI",
+    "IDW",
+    "RidgeA",
+    "RidgeB"
+  ],
+  "catatan": {
+    "metrik_per_jam.csv": "tidak (dihitung di skrip 31)",
+    "perbandingan_utama.csv": "ya (kolom puncak dan FAR)"
+  }
+}

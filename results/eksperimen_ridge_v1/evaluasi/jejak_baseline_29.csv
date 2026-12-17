@@ -1,0 +1,15 @@
+metode,metrik,n_entri,maks_selisih_abs
+LI,MAE,23632,0.0
+LI,RMSE,23632,0.0
+LI,E_mag,23632,0.0
+LI,bias_mag,23632,0.0
+LI,E_time,23632,0.0
+LI,E_dur,23632,0.0
+LI,terlewat,23632,0.0
+IDW,MAE,23632,0.0
+IDW,RMSE,23632,0.0
+IDW,E_mag,23632,0.0
+IDW,bias_mag,23632,0.0
+IDW,E_time,23632,0.0
+IDW,E_dur,23632,0.0
+IDW,terlewat,23632,0.0
