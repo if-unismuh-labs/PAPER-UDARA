@@ -1,0 +1,144 @@
+kelompok,uji,nilai,harapan,lulus
+parameter,"theta, d, g, m, beta = 35.5, 3, 2, 3, 2 (v4 §0, §1 no.5)",1,1,True
+rekonstruksi sempurna,MAE,0.0,0,True
+rekonstruksi sempurna,RMSE,0.0,0,True
+rekonstruksi sempurna,bias_mag,0.0,0,True
+rekonstruksi sempurna,E_mag,0.0,0,True
+rekonstruksi sempurna,E_time,0,0,True
+rekonstruksi sempurna,E_dur,0,0,True
+rekonstruksi sempurna,terlewat,False,False,True
+galat per jam,MAE = (1+3+0)/3,1.3333333333333333,1.3333333333333333,True
+galat per jam,RMSE = sqrt((1+9+0)/3),1.8257418583505538,1.8257418583505538,True
+puncak seri,"argmax_awal([10,50,50,20]) = 1 (jam paling awal)",1,1,True
+puncak seri,argmax_awal mengabaikan NaN,2,2,True
+puncak seri,"rekonstruksi seri 60 di jam 2 & 3 -> t_hat = 2, E_time = 1",1,1,True
+puncak seri,bias = 60 - 50,10.0,10,True
+puncak bergeser,E_time = |4 - 2|,2,2,True
+puncak bergeser,bias = 70 - 80 (negatif = puncak terlalu rendah),-10.0,-10,True
+puncak bergeser,E_mag = |bias|,10.0,10,True
+puncak bergeser,"bias membandingkan maks rekonstruksi dengan y(t_p), bukan y_hat(t_p)",10.0,10,True
+durasi,"jam y >= 35,5: 3 (35,5 dihitung); jam y_hat >= 35,5: 1 -> E_dur = 2",2,2,True
+durasi,rekonstruksi terlalu panjang: |4 - 2| = 2,2,2,True
+terlewat,"maks y_hat 35,4 < 35,5 -> terlewat",True,True,True
+terlewat,"maks y_hat tepat 35,5 -> tidak terlewat",False,False,True
+alarm palsu,3 jam >= theta berturut -> episode,True,True,True
+alarm palsu,2 jam >= theta -> bukan episode (d = 3),False,False,True
+alarm palsu,"jeda 1 jam (< g = 2) digabung: 40,40,0,40 -> episode 4 jam",True,True,True
+alarm palsu,"jeda 2 jam (= g) tidak digabung: 40,40,0,0,40 -> bukan episode",False,False,True
+alarm palsu,"nilai tepat 35,5 dihitung >= theta",True,True,True
+alarm palsu (tafsiran rentang),"40,NaN,40: jeda 1 jam dijembatani, rentang 3 jam -> episode menurut kode (hanya 2 jam >= theta; lihat diagnostik)",True,True,True
+alarm palsu (tafsiran rentang),"40,30,40 -> episode menurut kode (rentang b-a+1 = 3 >= d)",True,True,True
+alarm palsu,semua di bawah ambang,False,False,True
+IDW,"(10*1 + 20*0,25)/(1 + 0,25) = 12",12.0,12.0,True
+IDW,hanya tetangga valid berbobot,30.0,30,True
+xi (12),blok hanya memuat episode -> xi = 1,True,True,True
+xi (12),blok memuat jam di luar episode > puncak -> xi = 0 (alasan B>),True,True,True
+xi (12),jam episode di luar blok = puncak -> xi = 0 (alasan A),True,True,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: E_mag = rata episode dari rata skenario xi=1,25.156068936925273,25.156068936925273,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: MR = rata episode dari porsi skenario terlewat,0.30961392525137543,0.30961392525137543,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: n_episode,2761,2761,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A lokal: E_mag = rata episode dari rata skenario xi=1,25.431209822916685,25.431209822916685,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A lokal: MR = rata episode dari porsi skenario terlewat,0.4921002729962565,0.4921002729962565,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A lokal: n_episode,971,971,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A regional: E_mag = rata episode dari rata skenario xi=1,25.006816534524337,25.006816534524337,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A regional: MR = rata episode dari porsi skenario terlewat,0.21062272767580031,0.21062272767580031,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A regional: n_episode,1790,1790,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B semua: E_mag = rata episode dari rata skenario xi=1,16.029009254830846,16.029009254830843,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B semua: MR = rata episode dari porsi skenario terlewat,0.14615937404782026,0.14615937404782026,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B semua: n_episode,2761,2761,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B lokal: E_mag = rata episode dari rata skenario xi=1,21.991099343150882,21.991099343150882,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B lokal: MR = rata episode dari porsi skenario terlewat,0.3841498700407042,0.3841498700407042,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B lokal: n_episode,971,971,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B regional: E_mag = rata episode dari rata skenario xi=1,12.794825190161147,12.794825190161147,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B regional: MR = rata episode dari porsi skenario terlewat,0.017059501640507225,0.017059501640507225,True
+agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93B regional: n_episode,1790,1790,True
+agregasi eksperimen_lightgbm_terkontrol_v1,skenario xi = 0 tidak masuk agregasi episode,22272,22272,True
+tanda Δ eksperimen_lightgbm_terkontrol_v1,LGBM93 semua: Δ E_mag = A - B (positif = B lebih baik),9.127059682094425,9.127059682094423,True
+tanda Δ eksperimen_lightgbm_terkontrol_v1,LGBM93 lokal: Δ E_mag = A - B (positif = B lebih baik),3.4401104797657984,3.440110479765798,True
+tanda Δ eksperimen_lightgbm_terkontrol_v1,LGBM93 regional: Δ E_mag = A - B (positif = B lebih baik),12.211991344363193,12.211991344363192,True
+tanda Δ eksperimen_lightgbm_terkontrol_v1,LGBM93: Δ alarm palsu = A - B = 54 - 30,24,24,True
+agregasi eksperimen_xgboost_v1,LI semua: E_mag = rata episode dari rata skenario xi=1,30.714736370810478,30.714736370810478,True
+agregasi eksperimen_xgboost_v1,LI semua: MR = rata episode dari porsi skenario terlewat,0.535493667465779,0.535493667465779,True
+agregasi eksperimen_xgboost_v1,LI semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,LI lokal: E_mag = rata episode dari rata skenario xi=1,31.556057953901593,31.556057953901593,True
+agregasi eksperimen_xgboost_v1,LI lokal: MR = rata episode dari porsi skenario terlewat,0.7762329786016706,0.7762329786016707,True
+agregasi eksperimen_xgboost_v1,LI lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,LI regional: E_mag = rata episode dari rata skenario xi=1,30.258354662887868,30.258354662887868,True
+agregasi eksperimen_xgboost_v1,LI regional: MR = rata episode dari porsi skenario terlewat,0.40490267801720314,0.40490267801720314,True
+agregasi eksperimen_xgboost_v1,LI regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,IDW semua: E_mag = rata episode dari rata skenario xi=1,20.0974330266474,20.0974330266474,True
+agregasi eksperimen_xgboost_v1,IDW semua: MR = rata episode dari porsi skenario terlewat,0.3018353713572837,0.3018353713572837,True
+agregasi eksperimen_xgboost_v1,IDW semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,IDW lokal: E_mag = rata episode dari rata skenario xi=1,31.161087819234837,31.161087819234837,True
+agregasi eksperimen_xgboost_v1,IDW lokal: MR = rata episode dari porsi skenario terlewat,0.7919024733133899,0.7919024733133899,True
+agregasi eksperimen_xgboost_v1,IDW lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,IDW regional: E_mag = rata episode dari rata skenario xi=1,14.095863862623716,14.095863862623716,True
+agregasi eksperimen_xgboost_v1,IDW regional: MR = rata episode dari porsi skenario terlewat,0.035994502083887554,0.035994502083887554,True
+agregasi eksperimen_xgboost_v1,IDW regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,RidgeA semua: E_mag = rata episode dari rata skenario xi=1,28.444517119888854,28.444517119888854,True
+agregasi eksperimen_xgboost_v1,RidgeA semua: MR = rata episode dari porsi skenario terlewat,0.42728638117084333,0.42728638117084333,True
+agregasi eksperimen_xgboost_v1,RidgeA semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,RidgeA lokal: E_mag = rata episode dari rata skenario xi=1,29.22372014623365,29.22372014623365,True
+agregasi eksperimen_xgboost_v1,RidgeA lokal: MR = rata episode dari porsi skenario terlewat,0.6628459451065013,0.6628459451065013,True
+agregasi eksperimen_xgboost_v1,RidgeA lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,RidgeA regional: E_mag = rata episode dari rata skenario xi=1,28.02183212626829,28.02183212626829,True
+agregasi eksperimen_xgboost_v1,RidgeA regional: MR = rata episode dari porsi skenario terlewat,0.29950518754988026,0.29950518754988026,True
+agregasi eksperimen_xgboost_v1,RidgeA regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,RidgeB semua: E_mag = rata episode dari rata skenario xi=1,17.33952057197892,17.33952057197892,True
+agregasi eksperimen_xgboost_v1,RidgeB semua: MR = rata episode dari porsi skenario terlewat,0.21843707421396663,0.21843707421396663,True
+agregasi eksperimen_xgboost_v1,RidgeB semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,RidgeB lokal: E_mag = rata episode dari rata skenario xi=1,25.76631856067405,25.76631856067405,True
+agregasi eksperimen_xgboost_v1,RidgeB lokal: MR = rata episode dari porsi skenario terlewat,0.5779498308077092,0.5779498308077092,True
+agregasi eksperimen_xgboost_v1,RidgeB lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,RidgeB regional: E_mag = rata episode dari rata skenario xi=1,12.768335741239826,12.768335741239826,True
+agregasi eksperimen_xgboost_v1,RidgeB regional: MR = rata episode dari porsi skenario terlewat,0.023416467145517424,0.023416467145517424,True
+agregasi eksperimen_xgboost_v1,RidgeB regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,LGBMA semua: E_mag = rata episode dari rata skenario xi=1,25.156068936925273,25.156068936925273,True
+agregasi eksperimen_xgboost_v1,LGBMA semua: MR = rata episode dari porsi skenario terlewat,0.30961392525137543,0.30961392525137543,True
+agregasi eksperimen_xgboost_v1,LGBMA semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,LGBMA lokal: E_mag = rata episode dari rata skenario xi=1,25.431209822916685,25.431209822916685,True
+agregasi eksperimen_xgboost_v1,LGBMA lokal: MR = rata episode dari porsi skenario terlewat,0.4921002729962565,0.4921002729962565,True
+agregasi eksperimen_xgboost_v1,LGBMA lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,LGBMA regional: E_mag = rata episode dari rata skenario xi=1,25.006816534524337,25.006816534524337,True
+agregasi eksperimen_xgboost_v1,LGBMA regional: MR = rata episode dari porsi skenario terlewat,0.21062272767580031,0.21062272767580031,True
+agregasi eksperimen_xgboost_v1,LGBMA regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,LGBMB semua: E_mag = rata episode dari rata skenario xi=1,16.67837290282376,16.67837290282376,True
+agregasi eksperimen_xgboost_v1,LGBMB semua: MR = rata episode dari porsi skenario terlewat,0.16179064406156038,0.16179064406156038,True
+agregasi eksperimen_xgboost_v1,LGBMB semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,LGBMB lokal: E_mag = rata episode dari rata skenario xi=1,22.88881280758973,22.88881280758973,True
+agregasi eksperimen_xgboost_v1,LGBMB lokal: MR = rata episode dari porsi skenario terlewat,0.42490028280450526,0.42490028280450526,True
+agregasi eksperimen_xgboost_v1,LGBMB lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,LGBMB regional: E_mag = rata episode dari rata skenario xi=1,13.30946946845071,13.30946946845071,True
+agregasi eksperimen_xgboost_v1,LGBMB regional: MR = rata episode dari porsi skenario terlewat,0.01906468919038751,0.01906468919038751,True
+agregasi eksperimen_xgboost_v1,LGBMB regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,XGBA semua: E_mag = rata episode dari rata skenario xi=1,25.820835103161286,25.820835103161286,True
+agregasi eksperimen_xgboost_v1,XGBA semua: MR = rata episode dari porsi skenario terlewat,0.3476771126173517,0.3476771126173517,True
+agregasi eksperimen_xgboost_v1,XGBA semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,XGBA lokal: E_mag = rata episode dari rata skenario xi=1,26.52623158806672,26.526231588066725,True
+agregasi eksperimen_xgboost_v1,XGBA lokal: MR = rata episode dari porsi skenario terlewat,0.5576941624572933,0.5576941624572933,True
+agregasi eksperimen_xgboost_v1,XGBA lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,XGBA regional: E_mag = rata episode dari rata skenario xi=1,25.438187065818724,25.438187065818724,True
+agregasi eksperimen_xgboost_v1,XGBA regional: MR = rata episode dari porsi skenario terlewat,0.2337516626762437,0.23375166267624367,True
+agregasi eksperimen_xgboost_v1,XGBA regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,XGBB semua: E_mag = rata episode dari rata skenario xi=1,16.043291869004225,16.043291869004225,True
+agregasi eksperimen_xgboost_v1,XGBB semua: MR = rata episode dari porsi skenario terlewat,0.1426153969978671,0.1426153969978671,True
+agregasi eksperimen_xgboost_v1,XGBB semua: n_episode,2761,2761,True
+agregasi eksperimen_xgboost_v1,XGBB lokal: E_mag = rata episode dari rata skenario xi=1,21.74723839848198,21.74723839848198,True
+agregasi eksperimen_xgboost_v1,XGBB lokal: MR = rata episode dari porsi skenario terlewat,0.37653948637470774,0.37653948637470774,True
+agregasi eksperimen_xgboost_v1,XGBB lokal: n_episode,971,971,True
+agregasi eksperimen_xgboost_v1,XGBB regional: E_mag = rata episode dari rata skenario xi=1,12.949139868935566,12.949139868935566,True
+agregasi eksperimen_xgboost_v1,XGBB regional: MR = rata episode dari porsi skenario terlewat,0.015721379799592088,0.015721379799592088,True
+agregasi eksperimen_xgboost_v1,XGBB regional: n_episode,1790,1790,True
+agregasi eksperimen_xgboost_v1,skenario xi = 0 tidak masuk agregasi episode,22272,22272,True
+tanda Δ eksperimen_xgboost_v1,Ridge semua: Δ E_mag = A - B (positif = B lebih baik),11.104996547909932,11.104996547909932,True
+tanda Δ eksperimen_xgboost_v1,Ridge lokal: Δ E_mag = A - B (positif = B lebih baik),3.457401585559595,3.457401585559595,True
+tanda Δ eksperimen_xgboost_v1,Ridge regional: Δ E_mag = A - B (positif = B lebih baik),15.253496385028466,15.253496385028466,True
+tanda Δ eksperimen_xgboost_v1,LGBM semua: Δ E_mag = A - B (positif = B lebih baik),8.477696034101507,8.477696034101507,True
+tanda Δ eksperimen_xgboost_v1,LGBM lokal: Δ E_mag = A - B (positif = B lebih baik),2.5423970153269493,2.5423970153269493,True
+tanda Δ eksperimen_xgboost_v1,LGBM regional: Δ E_mag = A - B (positif = B lebih baik),11.69734706607363,11.69734706607363,True
+tanda Δ eksperimen_xgboost_v1,XGB semua: Δ E_mag = A - B (positif = B lebih baik),9.77754323415706,9.77754323415706,True
+tanda Δ eksperimen_xgboost_v1,XGB lokal: Δ E_mag = A - B (positif = B lebih baik),4.778993189584743,4.778993189584743,True
+tanda Δ eksperimen_xgboost_v1,XGB regional: Δ E_mag = A - B (positif = B lebih baik),12.489047196883158,12.489047196883158,True
+tanda Δ eksperimen_xgboost_v1,Ridge: Δ alarm palsu = A - B = 12 - 23,-11,-11,True
+tanda Δ eksperimen_xgboost_v1,LGBM: Δ alarm palsu = A - B = 54 - 22,32,32,True
+tanda Δ eksperimen_xgboost_v1,XGB: Δ alarm palsu = A - B = 28 - 30,-2,-2,True

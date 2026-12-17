@@ -1,0 +1,9 @@
+metode,alarm_tafsiran_rentang,alarm_tafsiran_hitung_jam_ge_theta,selisih
+LI,14,14,0
+IDW,29,26,3
+RidgeA,12,12,0
+RidgeB,23,20,3
+LGBMA,54,54,0
+LGBMB,22,19,3
+XGBA,28,27,1
+XGBB,30,30,0

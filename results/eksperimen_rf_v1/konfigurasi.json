@@ -1,0 +1,24 @@
+{
+  "eksperimen": "rf_v1",
+  "ditulis": "2026-12-17, sebelum fit kandidat pertama (pengukuran sumber daya di ukur_sumberdaya.json hanya memakai data latih, tanpa validasi)",
+  "versi_sklearn": "1.10.0",
+  "radius_km": 50,
+  "data": "identik dengan Ridge/LightGBM/XGBoost: latih 2016-2022 (episode_geser + acak + kontrol), dedup (block_id, t_gmt) -> 2.166.300 baris; validasi 2023 protokol + kontrol; uji 2024-2025 tidak dibaca",
+  "fitur": "kamus_fitur.csv v5: A = 21, B = 39 (urutan kamus); kunci baris A dan B identik",
+  "target": "y_resid_li; y_hat = li + prediksi residual",
+  "praproses": "SimpleImputer(strategy='median') di dalam Pipeline, fit hanya pada data latih; tanpa standardisasi (pohon tidak memerlukannya)",
+  "seed": 20261217,
+  "parameter_tetap": {
+    "n_estimators": 150, "max_samples": 0.5, "bootstrap": true, "criterion": "squared_error",
+    "max_depth": null, "n_jobs": 16, "random_state": 20261217
+  },
+  "alasan_sumber_daya": "8 pohon (B, leaf 20, max_samples 0,5): 25,7 s per pohon per core, 6,9 MB per pohon, RSS 2,75 GB. Sampel penuh 46 s dan 11 MB per pohon. 150 pohon x 16 job ~ 4 menit per kandidat; model terbesar ~1 GB",
+  "ruang_pencarian": {
+    "min_samples_leaf": [20, 100],
+    "max_features": [0.33, 0.67]
+  },
+  "anggaran_tuning": "grid penuh 2 x 2 = 4 kandidat, sama untuk A dan B; tanpa early stopping",
+  "metrik_pemilihan": "MAE rata-rata per blok fisik unik pada blok episode validasi 2023 (23.545 blok, bobot setara per blok)",
+  "aturan_seri": "skor dibulatkan 4 desimal (ug/m3); bila seri: min_samples_leaf lebih besar, lalu max_features lebih kecil, lalu urutan kandidat",
+  "lanjutan": "hasil tiap kandidat ditulis ke kandidat.jsonl; kandidat yang sudah selesai dilewati saat skrip dijalankan ulang; model terbaik sementara disimpan setiap kali skor membaik"
+}

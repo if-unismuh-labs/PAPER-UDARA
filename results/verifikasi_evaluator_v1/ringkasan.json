@@ -1,0 +1,8 @@
+{
+  "sha256_evaluasi_puncak": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+  "n_uji": 143,
+  "n_lulus": 143,
+  "gagal": [],
+  "cakupan": "perilaku fungsi metrik (rekonstruksi sempurna, puncak seri, puncak bergeser, durasi, terlewat, alarm palsu, IDW, xi) + agregasi skenario->episode + tanda Δ = A - B",
+  "batas": "teks persamaan Bab III rev08 (paper/alat/rumus_bab3_rev08.py) dan berkas evaluasi_puncak.py versi v4 (sha 4527ff…) tidak tersedia; kesetaraan dengan teks persamaan belum dapat diverifikasi"
+}

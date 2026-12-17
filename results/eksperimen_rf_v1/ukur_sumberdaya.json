@@ -1,0 +1,50 @@
+[
+ {
+  "min_samples_leaf": 20,
+  "max_samples": null,
+  "pohon": 8,
+  "n_jobs": 8,
+  "detik": 46.3,
+  "detik_per_pohon_per_core": 46.3,
+  "MB_model": 88.2,
+  "MB_per_pohon": 11.0,
+  "RSS_GB": 2.8,
+  "simpul_rata": 105970
+ },
+ {
+  "min_samples_leaf": 20,
+  "max_samples": 0.5,
+  "pohon": 8,
+  "n_jobs": 8,
+  "detik": 25.7,
+  "detik_per_pohon_per_core": 25.7,
+  "MB_model": 54.9,
+  "MB_per_pohon": 6.9,
+  "RSS_GB": 2.75,
+  "simpul_rata": 66003
+ },
+ {
+  "min_samples_leaf": 100,
+  "max_samples": null,
+  "pohon": 8,
+  "n_jobs": 8,
+  "detik": 35.3,
+  "detik_per_pohon_per_core": 35.3,
+  "MB_model": 17.5,
+  "MB_per_pohon": 2.2,
+  "RSS_GB": 2.59,
+  "simpul_rata": 20968
+ },
+ {
+  "min_samples_leaf": 100,
+  "max_samples": 0.5,
+  "pohon": 8,
+  "n_jobs": 8,
+  "detik": 22.0,
+  "detik_per_pohon_per_core": 22.0,
+  "MB_model": 10.9,
+  "MB_per_pohon": 1.4,
+  "RSS_GB": 2.33,
+  "simpul_rata": 13042
+ }
+]
