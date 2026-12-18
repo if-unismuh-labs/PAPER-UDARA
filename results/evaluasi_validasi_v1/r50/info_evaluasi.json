@@ -15,12 +15,52 @@
   "cocok_v4": false,
   "cocok_v5_adendum": true,
   "asal_versi": "jelas: identik dengan hash adendum v5 §8",
-  "dampak_pada_fungsi_metrik": "belum terverifikasi: adendum v5 §8 menyatakan perubahan hanya menambah periode uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi v4 (4527ff…) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang kedua tambahan itu tidak menghasilkan hash v4",
-  "status_metrik_bergantung_skrip_evaluasi": "sementara",
+  "dampak_pada_fungsi_metrik": "terverifikasi terhadap persamaan rev08: fungsi metrik identik dengan implementasi literal persamaan (3), (15)-(20) pada 20.000 seri acak (results/verifikasi_evaluator_v1/ringkasan.json); berkas versi v4 (4527ff…) tetap tidak tersedia untuk diff",
+  "status_metrik_bergantung_skrip_evaluasi": "terverifikasi_rev08",
+  "peta_klaster": "results/kelayakan_v4/validasi/klaster_episode.parquet",
+  "sha256_peta_klaster": "c70513980ecc773e2dec22dcb9bffff57d285edea20a7b080f1b7a45cdada6d6",
+  "korelasi_peringkat_RQ4": {
+    "n_metode": 12,
+    "spearman_rho": 0.9300699300699302,
+    "peringkat_MAE": [
+      "LGBMB",
+      "MLPB",
+      "RFB",
+      "XGBB",
+      "RidgeB",
+      "IDW",
+      "RFA",
+      "LGBMA",
+      "MLPA",
+      "XGBA",
+      "RidgeA",
+      "LI"
+    ],
+    "peringkat_E_mag": [
+      "MLPB",
+      "XGBB",
+      "RFB",
+      "LGBMB",
+      "RidgeB",
+      "IDW",
+      "MLPA",
+      "RFA",
+      "LGBMA",
+      "XGBA",
+      "RidgeA",
+      "LI"
+    ],
+    "CI95": [
+      0.9090909090909092,
+      0.9860139860139862
+    ],
+    "replikasi": 2000,
+    "seed": 20261217
+  },
   "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
   "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
-  "sha256_skrip_31": "fcb2d69877a0b5f4c36cf453ba47fe08331a4d4177eee7122f1230791ac737bb",
-  "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+  "sha256_skrip_31": "0d1d66612cb7f820492c8870dbe416ce73c277440bcad26f6662ae145870459b",
+  "bootstrap_klaster": "dihitung (2000 replikasi, seed 20261217); unit episode (utama, bobot setara episode) dan unit entri (pers. 21/23)",
   "sha256_data": {
     "r50_protokol.parquet": "68f9d8681ace2abcac6319940de8ac266c6de00b95bbee2473fb9b8f8af67112",
     "r50_kontrol.parquet": "bb374ff3265023c198ffcd53221f46be5b22319a3ddae576a629a26d5c2d7cc5"

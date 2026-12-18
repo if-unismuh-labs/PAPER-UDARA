@@ -1,0 +1,17 @@
+tipe,episode_id,block_id,y_puncak,median_puncak_tipe,n_kandidat_tetangga_lengkap,L,posisi,algoritma_ditampilkan,aturan
+lokal,06-027-1023|1492,06-027-1023|1480|24,52.0,52.0,1184,24,puncak_tengah,LGBM,"(Gambar 4, Bab IV-E rev08; ditetapkan sebelum hasil uji dilihat):
+  untuk tiap tipe episode, dipilih episode uji yang besaran puncak observasinya y(t_p) paling dekat dengan median
+  besaran puncak tipe itu, di antara episode dengan data tetangga lengkap. ""Data tetangga lengkap"" dioperasionalkan
+  sebagai: ada entri xi = 1 dengan jumlah tetangga valid minimum di dalam blok = jumlah tetangga valid maksimum yang
+  pernah teramati untuk stasiun itu pada periode yang sama (proksi |N_r(s)|; jumlah tetangga total tidak ada di dataset).
+  Seri: episode_id terkecil. Blok yang ditampilkan: entri L = 24 posisi puncak_tengah; bila tidak ada, L terbesar
+  posisi puncak_tengah; bila tidak ada, entri pertama menurut (L menurun, posisi). Garis: observasi, LI, IDW, dan
+  algoritma dengan MAE per jam terendah pada konfigurasi B (A dan B)."
+regional,17-201-0118|7393,17-201-0118|7387|24,57.70000076293945,57.70000076293945,1606,24,puncak_tengah,LGBM,"(Gambar 4, Bab IV-E rev08; ditetapkan sebelum hasil uji dilihat):
+  untuk tiap tipe episode, dipilih episode uji yang besaran puncak observasinya y(t_p) paling dekat dengan median
+  besaran puncak tipe itu, di antara episode dengan data tetangga lengkap. ""Data tetangga lengkap"" dioperasionalkan
+  sebagai: ada entri xi = 1 dengan jumlah tetangga valid minimum di dalam blok = jumlah tetangga valid maksimum yang
+  pernah teramati untuk stasiun itu pada periode yang sama (proksi |N_r(s)|; jumlah tetangga total tidak ada di dataset).
+  Seri: episode_id terkecil. Blok yang ditampilkan: entri L = 24 posisi puncak_tengah; bila tidak ada, L terbesar
+  posisi puncak_tengah; bila tidak ada, entri pertama menurut (L menurun, posisi). Garis: observasi, LI, IDW, dan
+  algoritma dengan MAE per jam terendah pada konfigurasi B (A dan B)."

@@ -34,80 +34,110 @@ Ridge              semua bias_mag       2761    22272 -27.9070 -13.7987         
 Ridge              semua   E_time       2761    22272   4.5624   1.9378                2.6246                  2.6667               0.9189      0.0283               0.0529
 Ridge              semua    E_dur       2761    22272   3.4619   1.9712                1.4907                  1.1667               0.7135      0.1326               0.1539
 Ridge              semua terlewat       2761    22272   0.4273   0.2184                0.2088                  0.1111               0.5589      0.3347               0.1065
+Ridge              semua      MAE       2761    22272  14.4362   9.2555                5.1807                  3.0560               0.8577      0.0000               0.1423
+Ridge              semua     RMSE       2761    22272  18.3251  12.1736                6.1515                  3.5665               0.8421      0.0000               0.1579
 Ridge              lokal    E_mag        971     7896  29.2237  25.7663                3.4574                  2.0507               0.6725      0.0000               0.3275
 Ridge              lokal bias_mag        971     7896 -28.9253 -24.7054               -4.2199                 -2.1612               0.3244      0.0000               0.6756
 Ridge              lokal   E_time        971     7896   4.5016   2.4621                2.0395                  1.8889               0.8548      0.0474               0.0978
 Ridge              lokal    E_dur        971     7896   3.5411   3.2005                0.3405                  0.0000               0.4655      0.1926               0.3419
 Ridge              lokal terlewat        971     7896   0.6628   0.5779                0.0849                  0.0000               0.3790      0.3244               0.2966
+Ridge              lokal      MAE        971     7896  12.6008  10.8722                1.7286                  1.4436               0.7642      0.0000               0.2358
+Ridge              lokal     RMSE        971     7896  16.6508  14.7179                1.9329                  1.5199               0.7199      0.0000               0.2801
 Ridge           regional    E_mag       1790    14376  28.0218  12.7683               15.2535                  9.0706               0.9168      0.0000               0.0832
 Ridge           regional bias_mag       1790    14376 -27.3546  -7.8822              -19.4724                -11.7064               0.0229      0.0000               0.9771
 Ridge           regional   E_time       1790    14376   4.5954   1.6534                2.9420                  3.0000               0.9536      0.0179               0.0285
 Ridge           regional    E_dur       1790    14376   3.4189   1.3043                2.1146                  2.1667               0.8480      0.1000               0.0520
 Ridge           regional terlewat       1790    14376   0.2995   0.0234                0.2761                  0.2222               0.6564      0.3402               0.0034
+Ridge           regional      MAE       1790    14376  15.4319   8.3785                7.0534                  4.5753               0.9084      0.0000               0.0916
+Ridge           regional     RMSE       1790    14376  19.2333  10.7934                8.4399                  5.3214               0.9084      0.0000               0.0916
 Ridge regional_min_lokal    E_mag       2761    22272      NaN      NaN               11.7961                     NaN                  NaN         NaN                  NaN
  LGBM              semua    E_mag       2761    22272  25.1561  16.6784                8.4777                  4.5388               0.8077      0.0000               0.1923
  LGBM              semua bias_mag       2761    22272 -23.8313 -14.1409               -9.6904                 -5.2385               0.2108      0.0000               0.7892
  LGBM              semua   E_time       2761    22272   3.3749   1.7962                1.5786                  1.3333               0.7758      0.0373               0.1869
  LGBM              semua    E_dur       2761    22272   2.9723   1.6687                1.3036                  1.0000               0.7251      0.0909               0.1840
  LGBM              semua terlewat       2761    22272   0.3096   0.1618                0.1478                  0.1111               0.5078      0.3846               0.1076
+ LGBM              semua      MAE       2761    22272  13.0767   8.5467                4.5300                  2.6822               0.8580      0.0000               0.1420
+ LGBM              semua     RMSE       2761    22272  16.7438  11.4824                5.2614                  3.0082               0.8294      0.0000               0.1706
  LGBM              lokal    E_mag        971     7896  25.4312  22.8888                2.5424                  1.5424               0.6426      0.0000               0.3574
  LGBM              lokal bias_mag        971     7896 -24.4488 -21.9644               -2.4844                 -1.3407               0.3965      0.0000               0.6035
  LGBM              lokal   E_time        971     7896   2.9948   2.2854                0.7094                  0.4444               0.6303      0.0566               0.3131
  LGBM              lokal    E_dur        971     7896   2.9140   2.6772                0.2368                  0.1111               0.5057      0.1061               0.3883
  LGBM              lokal terlewat        971     7896   0.4921   0.4249                0.0672                  0.0000               0.3811      0.3306               0.2884
+ LGBM              lokal      MAE        971     7896  11.0812   9.7788                1.3023                  1.1133               0.7281      0.0000               0.2719
+ LGBM              lokal     RMSE        971     7896  14.7766  13.5924                1.1842                  0.9679               0.6601      0.0000               0.3399
  LGBM           regional    E_mag       1790    14376  25.0068  13.3095               11.6973                  6.7172               0.8972      0.0000               0.1028
  LGBM           regional bias_mag       1790    14376 -23.4963  -9.8969              -13.5994                 -8.0429               0.1101      0.0000               0.8899
  LGBM           regional   E_time       1790    14376   3.5811   1.5309                2.0502                  2.0000               0.8547      0.0268               0.1184
  LGBM           regional    E_dur       1790    14376   3.0039   1.1216                1.8823                  1.7778               0.8441      0.0827               0.0732
  LGBM           regional terlewat       1790    14376   0.2106   0.0191                0.1916                  0.1111               0.5765      0.4140               0.0095
+ LGBM           regional      MAE       1790    14376  14.1591   7.8782                6.2809                  3.8718               0.9285      0.0000               0.0715
+ LGBM           regional     RMSE       1790    14376  17.8108  10.3378                7.4731                  4.4821               0.9212      0.0000               0.0788
  LGBM regional_min_lokal    E_mag       2761    22272      NaN      NaN                9.1550                     NaN                  NaN         NaN                  NaN
   XGB              semua    E_mag       2761    22272  25.8208  16.0433                9.7775                  5.5470               0.8808      0.0000               0.1192
   XGB              semua bias_mag       2761    22272 -24.7898 -12.1836              -12.6062                 -7.1578               0.0934      0.0000               0.9066
   XGB              semua   E_time       2761    22272   3.7079   1.8336                1.8742                  1.7778               0.8222      0.0355               0.1423
   XGB              semua    E_dur       2761    22272   3.0875   1.6705                1.4171                  1.1429               0.7678      0.1003               0.1318
   XGB              semua terlewat       2761    22272   0.3477   0.1426                0.2051                  0.1111               0.5875      0.3756               0.0369
+  XGB              semua      MAE       2761    22272  13.3079   8.6537                4.6542                  2.6798               0.8874      0.0000               0.1126
+  XGB              semua     RMSE       2761    22272  17.0281  11.5175                5.5106                  3.1417               0.8700      0.0000               0.1300
   XGB              lokal    E_mag        971     7896  26.5262  21.7472                4.7790                  3.3208               0.8229      0.0000               0.1771
   XGB              lokal bias_mag        971     7896 -25.8243 -20.1337               -5.6906                 -3.4861               0.1823      0.0000               0.8177
   XGB              lokal   E_time        971     7896   3.4488   2.2354                1.2134                  1.0000               0.7374      0.0505               0.2122
   XGB              lokal    E_dur        971     7896   3.1158   2.5663                0.5495                  0.2500               0.6272      0.1452               0.2276
   XGB              lokal terlewat        971     7896   0.5577   0.3765                0.1812                  0.1111               0.5427      0.3594               0.0978
+  XGB              lokal      MAE        971     7896  11.3960   9.5709                1.8251                  1.4938               0.8218      0.0000               0.1782
+  XGB              lokal     RMSE        971     7896  15.1586  13.1995                1.9592                  1.5031               0.7848      0.0000               0.2152
   XGB           regional    E_mag       1790    14376  25.4382  12.9491               12.4890                  7.2995               0.9123      0.0000               0.0877
   XGB           regional bias_mag       1790    14376 -24.2286  -7.8710              -16.3577                 -9.8975               0.0453      0.0000               0.9547
   XGB           regional   E_time       1790    14376   3.8484   1.6156                2.2328                  2.2222               0.8682      0.0274               0.1045
   XGB           regional    E_dur       1790    14376   3.0722   1.1845                1.8877                  1.8167               0.8441      0.0760               0.0799
   XGB           regional terlewat       1790    14376   0.2338   0.0157                0.2180                  0.1250               0.6117      0.3844               0.0039
+  XGB           regional      MAE       1790    14376  14.3450   8.1562                6.1888                  3.7161               0.9229      0.0000               0.0771
+  XGB           regional     RMSE       1790    14376  18.0422  10.6050                7.4372                  4.3641               0.9162      0.0000               0.0838
   XGB regional_min_lokal    E_mag       2761    22272      NaN      NaN                7.7101                     NaN                  NaN         NaN                  NaN
    RF              semua    E_mag       2761    22272  24.7173  16.0707                8.6467                  4.2435               0.8153      0.0000               0.1847
    RF              semua bias_mag       2761    22272 -23.3740 -12.7866              -10.5874                 -5.2693               0.1883      0.0000               0.8117
    RF              semua   E_time       2761    22272   3.4921   1.8562                1.6359                  1.5000               0.7802      0.0348               0.1851
    RF              semua    E_dur       2761    22272   2.8993   1.7008                1.1985                  0.8889               0.7016      0.0934               0.2050
    RF              semua terlewat       2761    22272   0.2986   0.1555                0.1431                  0.0000               0.4969      0.3988               0.1043
+   RF              semua      MAE       2761    22272  12.8793   8.5578                4.3215                  2.4818               0.8461      0.0000               0.1539
+   RF              semua     RMSE       2761    22272  16.5682  11.4190                5.1493                  2.8615               0.8233      0.0000               0.1767
    RF              lokal    E_mag        971     7896  25.3852  22.6269                2.7583                  1.5884               0.6571      0.0000               0.3429
    RF              lokal bias_mag        971     7896 -24.4536 -21.3780               -3.0756                 -1.3840               0.3780      0.0000               0.6220
    RF              lokal   E_time        971     7896   3.0930   2.3342                0.7588                  0.5556               0.6519      0.0463               0.3018
    RF              lokal    E_dur        971     7896   2.9024   2.6616                0.2409                  0.0000               0.4809      0.1061               0.4130
    RF              lokal terlewat        971     7896   0.4833   0.4113                0.0720                  0.0000               0.3872      0.3337               0.2791
+   RF              lokal      MAE        971     7896  11.0456   9.8346                1.2110                  0.9797               0.7137      0.0000               0.2863
+   RF              lokal     RMSE        971     7896  14.7523  13.5495                1.2028                  0.8172               0.6571      0.0000               0.3429
    RF           regional    E_mag       1790    14376  24.3550  12.5142               11.8408                  6.4651               0.9011      0.0000               0.0989
    RF           regional bias_mag       1790    14376 -22.7883  -8.1261              -14.6622                 -8.0775               0.0855      0.0000               0.9145
    RF           regional   E_time       1790    14376   3.7086   1.5969                2.1117                  2.0000               0.8497      0.0285               0.1218
    RF           regional    E_dur       1790    14376   2.8976   1.1797                1.7180                  1.6250               0.8212      0.0866               0.0922
    RF           regional terlewat       1790    14376   0.1985   0.0168                0.1817                  0.1111               0.5564      0.4341               0.0095
+   RF           regional      MAE       1790    14376  13.8741   7.8652                6.0089                  3.6282               0.9179      0.0000               0.0821
+   RF           regional     RMSE       1790    14376  17.5533  10.2633                7.2900                  4.2772               0.9134      0.0000               0.0866
    RF regional_min_lokal    E_mag       2761    22272      NaN      NaN                9.0825                     NaN                  NaN         NaN                  NaN
   MLP              semua    E_mag       2761    22272  24.5095  15.8775                8.6320                  4.1270               0.8026      0.0000               0.1974
   MLP              semua bias_mag       2761    22272 -22.1741 -12.3023               -9.8718                 -3.8731               0.2662      0.0000               0.7338
   MLP              semua   E_time       2761    22272   3.4615   1.7681                1.6934                  1.5714               0.8124      0.0384               0.1492
   MLP              semua    E_dur       2761    22272   2.9642   1.7155                1.2487                  1.0000               0.7168      0.0927               0.1905
   MLP              semua terlewat       2761    22272   0.3169   0.1603                0.1566                  0.1111               0.5404      0.3473               0.1123
+  MLP              semua      MAE       2761    22272  13.0955   8.5710                4.5245                  2.7716               0.8834      0.0000               0.1166
+  MLP              semua     RMSE       2761    22272  16.8101  11.4242                5.3858                  3.1566               0.8613      0.0000               0.1387
   MLP              lokal    E_mag        971     7896  25.0985  22.1104                2.9881                  1.5750               0.6447      0.0000               0.3553
   MLP              lokal bias_mag        971     7896 -23.0283 -20.3820               -2.6463                 -0.3070               0.4768      0.0000               0.5232
   MLP              lokal   E_time        971     7896   3.1271   2.2180                0.9092                  0.7143               0.6910      0.0649               0.2441
   MLP              lokal    E_dur        971     7896   2.9718   2.6762                0.2956                  0.1111               0.5252      0.1081               0.3666
   MLP              lokal terlewat        971     7896   0.4851   0.4162                0.0689                  0.0000               0.3934      0.3213               0.2853
+  MLP              lokal      MAE        971     7896  11.4501   9.7302                1.7199                  1.3443               0.7889      0.0000               0.2111
+  MLP              lokal     RMSE        971     7896  15.1981  13.4083                1.7898                  1.2733               0.7384      0.0000               0.2616
   MLP           regional    E_mag       1790    14376  24.1900  12.4964               11.6936                  6.1940               0.8883      0.0000               0.1117
   MLP           regional bias_mag       1790    14376 -21.7107  -7.9194              -13.7913                 -6.5869               0.1520      0.0000               0.8480
   MLP           regional   E_time       1790    14376   3.6429   1.5240                2.1189                  2.1111               0.8782      0.0240               0.0978
   MLP           regional    E_dur       1790    14376   2.9602   1.1944                1.7658                  1.7778               0.8207      0.0844               0.0950
   MLP           regional terlewat       1790    14376   0.2256   0.0215                0.2041                  0.1250               0.6201      0.3615               0.0184
+  MLP           regional      MAE       1790    14376  13.9880   7.9422                6.0458                  3.8185               0.9346      0.0000               0.0654
+  MLP           regional     RMSE       1790    14376  17.6845  10.3480                7.3365                  4.4737               0.9279      0.0000               0.0721
   MLP regional_min_lokal    E_mag       2761    22272      NaN      NaN                8.7055                     NaN                  NaN         NaN                  NaN
 
                                                  acuan metode   metrik  n_entri  maks_selisih_abs
@@ -171,12 +201,52 @@ results/eksperimen_ridge_v1/evaluasi/per_entri.parquet RidgeB terlewat    23632 
  "cocok_v4": false,
  "cocok_v5_adendum": true,
  "asal_versi": "jelas: identik dengan hash adendum v5 \u00a78",
- "dampak_pada_fungsi_metrik": "belum terverifikasi: adendum v5 \u00a78 menyatakan perubahan hanya menambah periode uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi v4 (4527ff\u2026) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang kedua tambahan itu tidak menghasilkan hash v4",
- "status_metrik_bergantung_skrip_evaluasi": "sementara",
+ "dampak_pada_fungsi_metrik": "terverifikasi terhadap persamaan rev08: fungsi metrik identik dengan implementasi literal persamaan (3), (15)-(20) pada 20.000 seri acak (results/verifikasi_evaluator_v1/ringkasan.json); berkas versi v4 (4527ff\u2026) tetap tidak tersedia untuk diff",
+ "status_metrik_bergantung_skrip_evaluasi": "terverifikasi_rev08",
+ "peta_klaster": "results/kelayakan_v4/validasi/klaster_episode.parquet",
+ "sha256_peta_klaster": "c70513980ecc773e2dec22dcb9bffff57d285edea20a7b080f1b7a45cdada6d6",
+ "korelasi_peringkat_RQ4": {
+  "n_metode": 12,
+  "spearman_rho": 0.9300699300699302,
+  "peringkat_MAE": [
+   "LGBMB",
+   "MLPB",
+   "RFB",
+   "XGBB",
+   "RidgeB",
+   "IDW",
+   "RFA",
+   "LGBMA",
+   "MLPA",
+   "XGBA",
+   "RidgeA",
+   "LI"
+  ],
+  "peringkat_E_mag": [
+   "MLPB",
+   "XGBB",
+   "RFB",
+   "LGBMB",
+   "RidgeB",
+   "IDW",
+   "MLPA",
+   "RFA",
+   "LGBMA",
+   "XGBA",
+   "RidgeA",
+   "LI"
+  ],
+  "CI95": [
+   0.9090909090909092,
+   0.9860139860139862
+  ],
+  "replikasi": 2000,
+  "seed": 20261217
+ },
  "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
  "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
- "sha256_skrip_31": "fcb2d69877a0b5f4c36cf453ba47fe08331a4d4177eee7122f1230791ac737bb",
- "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+ "sha256_skrip_31": "0d1d66612cb7f820492c8870dbe416ce73c277440bcad26f6662ae145870459b",
+ "bootstrap_klaster": "dihitung (2000 replikasi, seed 20261217); unit episode (utama, bobot setara episode) dan unit entri (pers. 21/23)",
  "sha256_data": {
   "r50_protokol.parquet": "68f9d8681ace2abcac6319940de8ac266c6de00b95bbee2473fb9b8f8af67112",
   "r50_kontrol.parquet": "bb374ff3265023c198ffcd53221f46be5b22319a3ddae576a629a26d5c2d7cc5"

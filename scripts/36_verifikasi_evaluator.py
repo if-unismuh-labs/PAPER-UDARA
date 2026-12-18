@@ -152,9 +152,47 @@ def diagnostik_rentang(fpred: Path) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def episode_literal_pers3(v, theta=35.5, d=3, g=2) -> bool:
+    """Persamaan (2)-(3) ditulis apa adanya: ada a <= b dengan u_a = u_b = 1, b - a + 1 >= d, dan setiap jendela
+    [t, t+g-1] di dalam [a, b-g+1] memuat >= 1 jam u = 1 (syarat tepi selalu dapat dipenuhi dengan memperlebar a, b)."""
+    u = [int(o and x >= theta) for x, o in ((x, not np.isnan(x)) for x in v)]
+    n = len(u)
+    for a in range(n):
+        for b in range(a + d - 1, n):
+            if u[a] and u[b] and all(sum(u[t:t + g]) >= 1 for t in range(a, b - g + 2)):
+                return True
+    return False
+
+
+def uji_persamaan_rev08(n_acak=20000):
+    """Bandingkan evaluator dengan implementasi literal persamaan (3), (15)-(19) dari paper/rumus_bab3_rev08.tex."""
+    rng = np.random.default_rng(1)
+    gagal = {"(3)/(20) episode": 0, "(15) MAE": 0, "(15) RMSE": 0, "(16) bias": 0, "(17) t_hat": 0, "(18) dur": 0,
+             "(19) terlewat": 0}
+    for i in range(n_acak):
+        L = (6, 12, 24)[i % 3]
+        v = rng.choice([10.0, 30.0, 35.4, 35.5, 40.0, 80.0, np.nan], size=L, p=[.2, .15, .1, .1, .2, .15, .1])
+        gagal["(3)/(20) episode"] += ep.episode_rekonstruksi_ada(v) != episode_literal_pers3(v)
+        y = rng.choice([5.0, 20.0, 35.5, 50.0, 90.0], size=L)
+        yh = np.round(rng.normal(30, 20, size=L), 0)
+        tp = int(rng.integers(L))
+        r = ep.metrik_blok(y, yh, 0, tp)
+        mx = max(yh)
+        t_hat = min(t for t in range(L) if yh[t] == mx)
+        gagal["(15) MAE"] += not np.isclose(r["MAE"], sum(abs(yh - y)) / L)
+        gagal["(15) RMSE"] += not np.isclose(r["RMSE"], math.sqrt(sum((yh - y) ** 2) / L))
+        gagal["(16) bias"] += not np.isclose(r["bias_mag"], mx - y[tp])
+        gagal["(17) t_hat"] += r["E_time"] != abs(t_hat - tp)
+        gagal["(18) dur"] += r["E_dur"] != abs(sum(yh >= 35.5) - sum(y >= 35.5))
+        gagal["(19) terlewat"] += r["terlewat"] != (mx < 35.5)
+    for k, v in gagal.items():
+        cek("kesetaraan persamaan rev08", f"{k}: evaluator = implementasi literal pada {n_acak:,} seri acak", v, 0)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     uji_fungsi()
+    uji_persamaan_rev08()
     dg = diagnostik_rentang(ROOT / "results/eksperimen_xgboost_v1/prediksi_gabungan_validasi_r50.parquet")
     dg.to_csv(OUT / "diagnostik_tafsiran_durasi_alarm.csv", index=False)
     print(dg.to_string(index=False))
@@ -163,12 +201,22 @@ def main():
                  {"Ridge": -11, "LGBM": 32, "XGB": -2})
     h = pd.DataFrame(HASIL)
     h.to_csv(OUT / "hasil_uji.csv", index=False)
-    ring = {"sha256_evaluasi_puncak": ep_sha(), "n_uji": len(h), "n_lulus": int(h.lulus.sum()),
+    import hashlib
+    sha_tex = hashlib.sha256((ROOT / "paper/rumus_bab3_rev08.tex").read_bytes()).hexdigest()
+    lulus_pers = bool(h[h.kelompok == "kesetaraan persamaan rev08"].lulus.all()) and \
+        (h.kelompok == "kesetaraan persamaan rev08").sum() == 7
+    ring = {"sha256_evaluasi_puncak": ep_sha(), "sha256_rumus_bab3_rev08_tex": sha_tex,
+            "n_uji": len(h), "n_lulus": int(h.lulus.sum()),
+            "kesetaraan_persamaan_rev08": "terverifikasi" if lulus_pers and h.lulus.all() else "GAGAL",
             "gagal": h[~h.lulus].to_dict("records"),
             "cakupan": "perilaku fungsi metrik (rekonstruksi sempurna, puncak seri, puncak bergeser, durasi, terlewat, "
-                       "alarm palsu, IDW, xi) + agregasi skenario->episode + tanda Δ = A - B",
-            "batas": "teks persamaan Bab III rev08 (paper/alat/rumus_bab3_rev08.py) dan berkas evaluasi_puncak.py versi v4 "
-                     "(sha 4527ff…) tidak tersedia; kesetaraan dengan teks persamaan belum dapat diverifikasi"}
+                       "alarm palsu, IDW, xi) + agregasi skenario->episode + tanda Δ = A - B + kesetaraan dengan "
+                       "implementasi literal persamaan (3), (15)-(20) rev08 pada 20.000 seri acak",
+            "catatan_prosa": "persamaan (3) mendefinisikan episode dengan rentang b-a+1 >= d dan jeda < g; kode sama "
+                             "dengan persamaan. Kalimat prosa Bab III-F 'at least d = 3 h at or above theta' lebih "
+                             "sempit dari persamaan (contoh 40,30,40 adalah episode menurut (3)); disarankan menyelaraskan prosa.",
+            "batas": "berkas evaluasi_puncak.py versi v4 (sha 4527ff…) tidak tersedia; kesetaraan diverifikasi terhadap "
+                     "teks persamaan rev08 (paper/rumus_bab3_rev08.tex), bukan terhadap berkas v4"}
     (OUT / "ringkasan.json").write_text(json.dumps(ring, indent=2, ensure_ascii=False, default=str))
     print(h.groupby("kelompok").lulus.agg(["size", "sum"]).to_string())
     print(json.dumps({k: v for k, v in ring.items() if k != "gagal"}, indent=1, ensure_ascii=False))

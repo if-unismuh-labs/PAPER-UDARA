@@ -1,0 +1,140 @@
+% Persamaan Bab III (rev08, protokol v4). Sumber: paper/alat/rumus_bab3_rev08.py
+% Paket: amsmath, amssymb. Nomor mengikuti urutan di naskah.
+
+% (1) agregasi_poc
+\begin{equation}
+  x_{s,t}=\operatorname{median}\left\{v_{s,c,t}:c\in\mathcal{C}_{s,t}\right\},\qquad o_{s,t}=\mathbf{1}\left[\left|\mathcal{C}_{s,t}\right|>0\right]
+  \label{eq:agregasi_poc}
+\end{equation}
+
+% (2) jam_di_atas_ambang
+\begin{equation}
+  u_{s,t}=o_{s,t}\,\mathbf{1}\left[x_{s,t}\geq\theta\right]
+  \label{eq:jam_di_atas_ambang}
+\end{equation}
+
+% (3) episode
+\begin{equation}
+  \left\{\begin{array}{l}u_{s,a_{e}}=u_{s,b_{e}}=1,\quad b_{e}-a_{e}+1\geq d\\\sum_{t'=t}^{t+g-1}u_{s,t'}\geq 1\quad\forall t\in\left[a_{e},b_{e}-g+1\right]\\\sum_{t=a_{e}-g}^{a_{e}-1}u_{s,t}=\sum_{t=b_{e}+1}^{b_{e}+g}u_{s,t}=0\end{array}\right.
+  \label{eq:episode}
+\end{equation}
+
+% (4) jam_puncak
+\begin{equation}
+  t_{p}=\min\left\{t\in\left[a_{e},b_{e}\right]:o_{s,t}=1,\;x_{s,t}=\max_{t'\in\left[a_{e},b_{e}\right],\,o_{s,t'}=1}x_{s,t'}\right\}
+  \label{eq:jam_puncak}
+\end{equation}
+
+% (5) himpunan_tetangga
+\begin{equation}
+  \mathcal{N}_{r}(s)=\left\{j\neq s:D_{sj}\leq r,\;\left\{s,j\right\}\notin\mathcal{P}\right\}
+  \label{eq:himpunan_tetangga}
+\end{equation}
+
+% (6) tetangga_melapor
+\begin{equation}
+  \rho_{j,e}=\mathbf{1}\left[\frac{1}{\left|W_{e}\right|}\sum_{t\in W_{e}}o_{j,t}\geq 0.5\right],\qquad W_{e}=\left[a_{e}-3,\;b_{e}+3\right]\cap\mathcal{T}
+  \label{eq:tetangga_melapor}
+\end{equation}
+
+% (7) partisipasi
+\begin{equation}
+  \pi_{j,e}=\rho_{j,e}\,\mathbf{1}\left[\sum_{t\in W_{e}}\varepsilon_{j,t}\geq 1\right]
+  \label{eq:partisipasi}
+\end{equation}
+
+% (8) proporsi_tetangga
+\begin{equation}
+  \phi_{e}=\frac{n_{e}^{\mathrm{part}}}{n_{e}^{\mathrm{rep}}}=\frac{\sum_{j\in\mathcal{N}_{r}(s)}\pi_{j,e}}{\sum_{j\in\mathcal{N}_{r}(s)}\rho_{j,e}}
+  \label{eq:proporsi_tetangga}
+\end{equation}
+
+% (9) kelas_episode
+\begin{equation}
+  \mathrm{class}(e)=\left\{\begin{array}{ll}\mathrm{regional}, & n_{e}^{\mathrm{rep}}\geq 3\text{ and }\phi_{e}\geq 0.50\\\mathrm{local}, & n_{e}^{\mathrm{rep}}\geq 3\text{ and }\phi_{e}\leq 0.25\\\mathrm{indeterminate}, & \text{otherwise}\end{array}\right.
+  \label{eq:kelas_episode}
+\end{equation}
+
+% (10) blok
+\begin{equation}
+  \mathcal{B}_{k}=\left\{\tau_{k},\tau_{k}+1,\ldots,\tau_{k}+L-1\right\},\qquad \tau_{k}=t_{p}-\left\lfloor fL\right\rfloor,\quad f\in\left\{0.75,0.50,0.25\right\}
+  \label{eq:blok}
+\end{equation}
+
+% (11) kelayakan_blok
+\begin{equation}
+  \prod_{t=\tau_{k}-1}^{\tau_{k}+L}o_{s,t}=1\quad\text{and}\quad \min_{t\in\mathcal{B}_{k}}\sum_{j\in\mathcal{N}_{r}(s)}o_{j,t}\geq 3
+  \label{eq:kelayakan_blok}
+\end{equation}
+
+% (12) sampel_utama_puncak
+\begin{equation}
+  \xi_{k}=\mathbf{1}\left[x_{s,t}<x_{s,t_{p}}\quad\forall t\in\left(\left[a_{e},b_{e}\right]\triangle\mathcal{B}_{k}\right)\text{ with }o_{s,t}=1\right]
+  \label{eq:sampel_utama_puncak}
+\end{equation}
+
+% (13) konfigurasi_ab
+\begin{equation}
+  \hat{y}_{t}^{A}=F_{A}\left(\mathbf{h}_{t}\right),\qquad \hat{y}_{t}^{B}=F_{B}\left(\mathbf{h}_{t},\mathbf{g}_{t}\right),\qquad t\in\mathcal{B}_{k}
+  \label{eq:konfigurasi_ab}
+\end{equation}
+
+% (14) idw
+\begin{equation}
+  \hat{y}_{t}^{\mathrm{IDW}}=\frac{\sum_{j\in\mathcal{N}_{r,t}(s)}D_{sj}^{-\beta}\,x_{j,t}}{\sum_{j\in\mathcal{N}_{r,t}(s)}D_{sj}^{-\beta}},\qquad \mathcal{N}_{r,t}(s)=\left\{j\in\mathcal{N}_{r}(s):o_{j,t}=1\right\}
+  \label{eq:idw}
+\end{equation}
+
+% (15) mae_rmse
+\begin{equation}
+  \mathrm{MAE}_{k}=\frac{1}{L}\sum_{t\in\mathcal{B}_{k}}\left|\hat{y}_{t}-y_{t}\right|,\qquad \mathrm{RMSE}_{k}=\sqrt{\frac{1}{L}\sum_{t\in\mathcal{B}_{k}}\left(\hat{y}_{t}-y_{t}\right)^{2}}
+  \label{eq:mae_rmse}
+\end{equation}
+
+% (16) bias_besaran_puncak
+\begin{equation}
+  b_{k}=\max_{t\in\mathcal{B}_{k}}\,\hat{y}_{t}-y_{t_{p}},\qquad E_{k}^{\mathrm{mag}}=\left|b_{k}\right|
+  \label{eq:bias_besaran_puncak}
+\end{equation}
+
+% (17) galat_waktu_puncak
+\begin{equation}
+  E_{k}^{\mathrm{time}}=\left|\hat{t}_{p}-t_{p}\right|,\qquad \hat{t}_{p}=\min\left\{t\in\mathcal{B}_{k}:\hat{y}_{t}=\max_{t'\in\mathcal{B}_{k}}\,\hat{y}_{t'}\right\}
+  \label{eq:galat_waktu_puncak}
+\end{equation}
+
+% (18) galat_durasi
+\begin{equation}
+  E_{k}^{\mathrm{dur}}=\left|\sum_{t\in\mathcal{B}_{k}}\mathbf{1}\left[\hat{y}_{t}\geq\theta\right]-\sum_{t\in\mathcal{B}_{k}}\mathbf{1}\left[y_{t}\geq\theta\right]\right|
+  \label{eq:galat_durasi}
+\end{equation}
+
+% (19) episode_terlewat
+\begin{equation}
+  \mathrm{MR}=\frac{1}{\left|\mathcal{K}_{e}\right|}\sum_{k\in\mathcal{K}_{e}}\mathbf{1}\left[\max_{t\in\mathcal{B}_{k}}\,\hat{y}_{t}<\theta\right]
+  \label{eq:episode_terlewat}
+\end{equation}
+
+% (20) alarm_palsu
+\begin{equation}
+  \mathrm{FAR}=\frac{1}{\left|\mathcal{K}_{c}\right|}\sum_{k\in\mathcal{K}_{c}}\mathbf{1}\left[\mathcal{E}\left(\hat{y}_{\mathcal{B}_{k}}\right)\neq\varnothing\right]
+  \label{eq:alarm_palsu}
+\end{equation}
+
+% (21) delta_berpasangan
+\begin{equation}
+  \Delta_{k}^{m}=E_{k}^{m}\left(A\right)-E_{k}^{m}\left(B\right),\qquad \bar{\Delta}^{m}=\frac{1}{\left|\mathcal{K}\right|}\sum_{k\in\mathcal{K}}\Delta_{k}^{m}
+  \label{eq:delta_berpasangan}
+\end{equation}
+
+% (22) hubung_klaster
+\begin{equation}
+  F_{e}=\left[a_{e}-3,\;b_{e}+3\right]\cup\bigcup\limits_{k\in\mathcal{K}(e)}\mathcal{B}_{k},\qquad e\sim e'\Leftrightarrow F_{e}\cap F_{e'}\neq\varnothing\quad\text{and}\quad D_{s(e)s(e')}\leq 50\;\mathrm{km}
+  \label{eq:hubung_klaster}
+\end{equation}
+
+% (23) bootstrap_klaster
+\begin{equation}
+  \bar{\Delta}^{m,(b)}=\frac{\sum_{G\in\mathcal{G}^{(b)}}\sum_{k\in G}\Delta_{k}^{m}}{\sum_{G\in\mathcal{G}^{(b)}}\left|G\right|},\qquad \mathrm{CI}_{95}=\left[Q_{0.025}\left(\bar{\Delta}^{m,(b)}\right),\;Q_{0.975}\left(\bar{\Delta}^{m,(b)}\right)\right]
+  \label{eq:bootstrap_klaster}
+\end{equation}

@@ -1,8 +1,11 @@
 {
   "sha256_evaluasi_puncak": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
-  "n_uji": 143,
-  "n_lulus": 143,
+  "sha256_rumus_bab3_rev08_tex": "bf67268dc0b3eadb4ba3a6065ff7aa7b6a23a83cd5ef88a09cbc1f8641d09bf3",
+  "n_uji": 150,
+  "n_lulus": 150,
+  "kesetaraan_persamaan_rev08": "terverifikasi",
   "gagal": [],
-  "cakupan": "perilaku fungsi metrik (rekonstruksi sempurna, puncak seri, puncak bergeser, durasi, terlewat, alarm palsu, IDW, xi) + agregasi skenario->episode + tanda Δ = A - B",
-  "batas": "teks persamaan Bab III rev08 (paper/alat/rumus_bab3_rev08.py) dan berkas evaluasi_puncak.py versi v4 (sha 4527ff…) tidak tersedia; kesetaraan dengan teks persamaan belum dapat diverifikasi"
+  "cakupan": "perilaku fungsi metrik (rekonstruksi sempurna, puncak seri, puncak bergeser, durasi, terlewat, alarm palsu, IDW, xi) + agregasi skenario->episode + tanda Δ = A - B + kesetaraan dengan implementasi literal persamaan (3), (15)-(20) rev08 pada 20.000 seri acak",
+  "catatan_prosa": "persamaan (3) mendefinisikan episode dengan rentang b-a+1 >= d dan jeda < g; kode sama dengan persamaan. Kalimat prosa Bab III-F 'at least d = 3 h at or above theta' lebih sempit dari persamaan (contoh 40,30,40 adalah episode menurut (3)); disarankan menyelaraskan prosa.",
+  "batas": "berkas evaluasi_puncak.py versi v4 (sha 4527ff…) tidak tersedia; kesetaraan diverifikasi terhadap teks persamaan rev08 (paper/rumus_bab3_rev08.tex), bukan terhadap berkas v4"
 }

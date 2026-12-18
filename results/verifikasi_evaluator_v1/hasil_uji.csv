@@ -34,6 +34,13 @@ IDW,hanya tetangga valid berbobot,30.0,30,True
 xi (12),blok hanya memuat episode -> xi = 1,True,True,True
 xi (12),blok memuat jam di luar episode > puncak -> xi = 0 (alasan B>),True,True,True
 xi (12),jam episode di luar blok = puncak -> xi = 0 (alasan A),True,True,True
+kesetaraan persamaan rev08,"(3)/(20) episode: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(15) MAE: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(15) RMSE: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(16) bias: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(17) t_hat: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(18) dur: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
+kesetaraan persamaan rev08,"(19) terlewat: evaluator = implementasi literal pada 20,000 seri acak",0,0,True
 agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: E_mag = rata episode dari rata skenario xi=1,25.156068936925273,25.156068936925273,True
 agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: MR = rata episode dari porsi skenario terlewat,0.30961392525137543,0.30961392525137543,True
 agregasi eksperimen_lightgbm_terkontrol_v1,LGBM93A semua: n_episode,2761,2761,True

@@ -31,6 +31,26 @@ N_BOOT, SEED = 2000, 20261217
 PENYEBUT_ACUAN = {("validasi", 50): (23632, 22272, 12619), ("validasi", 100): (37270, 35222, 20833),
                   ("uji", 50): (35577, 33960, 31412), ("uji", 100): (54047, 51550, 48199)}
 METRIK_EP = ["E_mag", "bias_mag", "E_time", "E_dur", "terlewat"]
+METRIK_DELTA = METRIK_EP + ["MAE", "RMSE"]
+BIN_TETANGGA = [(3, 4, "3-4"), (5, 9, "5-9"), (10, 10 ** 6, ">=10")]
+
+
+def bin_tetangga(n: pd.Series) -> pd.Series:
+    out = pd.Series(index=n.index, dtype=object)
+    for lo, hi, lab in BIN_TETANGGA:
+        out[(n >= lo) & (n <= hi)] = lab
+    return out
+
+
+def peta_klaster(kl: pd.DataFrame, r: int) -> pd.DataFrame:
+    """Klaster peristiwa (pers. 22, hubung 50 km untuk kedua radius): r = 50 -> k_berantai; r = 100 -> k_berantai_hubung50."""
+    kl = kl[kl.r_km.astype(int) == r]
+    kol = "k_berantai" if r == 50 else "k_berantai_hubung50"
+    if "klaster_id" in kl.columns:
+        kol = "klaster_id"
+    out = kl[["episode_id", kol]].rename(columns={kol: "klaster_id"})
+    assert out.klaster_id.notna().all() and out.episode_id.is_unique
+    return out
 
 
 def berkas_klaster(periode: str) -> Path:
@@ -51,18 +71,20 @@ def kelompok(df: pd.DataFrame, kunci: list[str]):
 def eval_entri(p: pd.DataFrame, metode: list[str]) -> pd.DataFrame:
     df, b = kelompok(p, ["block_id", "episode_id", "posisi"])
     y = df.y.to_numpy(np.float64)
+    tet = df.tet_n_valid.to_numpy(np.float64)
     yh = {m: df[f"yhat_{m}"].to_numpy(np.float64) for m in metode}
     meta = df.iloc[b[:-1]]
     baris = []
     for (i0, i1), r in zip(zip(b[:-1], b[1:]), meta.itertuples()):
         yy, ip = y[i0:i1], int(r.i_puncak)
         ims = ep.argmax_awal(yy)
+        ntet = int(tet[i0:i1].min())
         for m in metode:
             u = ep.metrik_blok(yy, yh[m][i0:i1], 0, ip)
             s = ep.metrik_blok(yy, yh[m][i0:i1], 0, ims)
             baris.append({"block_id": r.block_id, "episode_id": r.episode_id, "posisi": r.posisi, "tipe": r.tipe,
                           "site_id": r.site_id, "L": int(r.L_jam), "xi": int(r.xi), "i_puncak": ip,
-                          "i_maks_blok": ims, "metode": m, **u,
+                          "i_maks_blok": ims, "n_tetangga_min": ntet, "y_puncak": float(yy[ip]), "metode": m, **u,
                           **{f"sens_{k}": v for k, v in s.items() if k not in ("MAE", "RMSE", "E_dur")}})
     return pd.DataFrame(baris)
 
@@ -122,34 +144,74 @@ def _bobot_bootstrap(n_unit: int) -> np.ndarray:
     return np.stack([np.bincount(r, minlength=n_unit) for r in idx]).astype(np.float64)
 
 
-def bootstrap_klaster(pas: pd.DataFrame, kl: pd.DataFrame, r: int) -> pd.DataFrame:
-    """Bootstrap berpasangan per klaster peristiwa (v4 §5): satu set bobot klaster per replikasi dipakai bersama untuk
-    semua strata, sehingga pasangan A/B dan selisih regional - lokal tetap berpasangan di dalam replikasi."""
-    if "r_km" in kl.columns:
-        kl = kl[kl.r_km.astype(int) == r]
-    kol = "klaster_id" if "klaster_id" in kl.columns else next(c for c in kl.columns if "klaster" in c)
-    pas = pas.merge(kl[["episode_id", kol]].rename(columns={kol: "klaster_id"}), on="episode_id", how="left",
-                    validate="m:1")
+def bootstrap_klaster(pas: pd.DataFrame, peta: pd.DataFrame, strata: list[tuple[str, str]],
+                      metrik: list[str]) -> pd.DataFrame:
+    """Bootstrap berpasangan per klaster peristiwa (pers. 23). `pas` berisi kolom d_<metrik>, episode_id, dan kolom strata
+    (satu baris per unit: episode atau entri). Satu set bobot klaster per replikasi dipakai bersama untuk semua strata dan
+    metrik, sehingga pasangan A/B dan selisih antarstrata (mis. regional - lokal) tetap berpasangan."""
+    pas = pas.merge(peta, on="episode_id", how="left", validate="m:1")
     assert pas.klaster_id.notna().all(), "ada episode tanpa klaster"
     kode, ids = pd.factorize(pas.klaster_id)
     W = _bobot_bootstrap(len(ids))
     out = []
-    for k in METRIK_EP:
+    for k in metrik:
+        x = pas[f"d_{k}"].to_numpy(float)
         rep = {}
-        for tipe in ("semua", "lokal", "regional"):
-            m = np.ones(len(pas), bool) if tipe == "semua" else (pas.tipe == tipe).to_numpy()
-            S = np.bincount(kode[m], pas[f"d_{k}"].to_numpy(float)[m], minlength=len(ids))
+        for kol, nilai in strata:
+            m = np.ones(len(pas), bool) if kol == "semua" else (pas[kol] == nilai).to_numpy()
+            if not m.any():
+                continue
+            S = np.bincount(kode[m], x[m], minlength=len(ids))
             N = np.bincount(kode[m], minlength=len(ids)).astype(float)
-            rep[tipe] = (W @ S) / (W @ N)
-            out.append({"tipe": tipe, "metrik": k, "n_klaster": int((N > 0).sum()), "n_episode": int(m.sum()),
-                        "selisih_A_min_B": float(S.sum() / N.sum()), "CI95_bawah": np.quantile(rep[tipe], 0.025),
-                        "CI95_atas": np.quantile(rep[tipe], 0.975), "replikasi": N_BOOT, "seed": SEED})
-        d = rep["regional"] - rep["lokal"]
-        g = pas.groupby("tipe")[f"d_{k}"].mean()
-        out.append({"tipe": "regional_min_lokal", "metrik": k, "n_klaster": len(ids), "n_episode": len(pas),
-                    "selisih_A_min_B": float(g["regional"] - g["lokal"]), "CI95_bawah": np.quantile(d, 0.025),
-                    "CI95_atas": np.quantile(d, 0.975), "replikasi": N_BOOT, "seed": SEED})
+            with np.errstate(invalid="ignore", divide="ignore"):
+                rep[(kol, nilai)] = (W @ S) / (W @ N)
+            r_ = rep[(kol, nilai)]
+            out.append({"strata": kol, "nilai": nilai, "metrik": k, "n_klaster": int((N > 0).sum()),
+                        "n_unit": int(m.sum()), "selisih_A_min_B": float(S.sum() / N.sum()),
+                        "CI95_bawah": np.nanquantile(r_, 0.025), "CI95_atas": np.nanquantile(r_, 0.975),
+                        "replikasi_valid": int(np.isfinite(r_).sum()), "replikasi": N_BOOT, "seed": SEED})
+        if ("tipe", "regional") in rep and ("tipe", "lokal") in rep:
+            dd = rep[("tipe", "regional")] - rep[("tipe", "lokal")]
+            g = pas.groupby("tipe")[f"d_{k}"].mean()
+            out.append({"strata": "tipe", "nilai": "regional_min_lokal", "metrik": k, "n_klaster": len(ids),
+                        "n_unit": len(pas), "selisih_A_min_B": float(g["regional"] - g["lokal"]),
+                        "CI95_bawah": np.nanquantile(dd, 0.025), "CI95_atas": np.nanquantile(dd, 0.975),
+                        "replikasi_valid": int(np.isfinite(dd).sum()), "replikasi": N_BOOT, "seed": SEED})
     return pd.DataFrame(out)
+
+
+def spearman(a: np.ndarray, b: np.ndarray) -> float:
+    ra, rb = pd.Series(a).rank().to_numpy(), pd.Series(b).rank().to_numpy()
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+def korelasi_peringkat(blk: pd.DataFrame, epi: pd.DataFrame, blok_ke_ep: pd.DataFrame, peta: pd.DataFrame | None,
+                       metode: list[str]) -> dict:
+    """RQ4: korelasi Spearman antara peringkat metode menurut MAE per jam (rata antarblok) dan menurut |galat besaran
+    puncak| (bobot episode). CI: bootstrap klaster peristiwa yang sama untuk blok dan episode."""
+    mae = blk.pivot(index="block_id", columns="metode", values="MAE")[metode]
+    emag = epi.pivot(index="episode_id", columns="metode", values="E_mag")[metode]
+    rho = spearman(mae.mean().to_numpy(), emag.mean().to_numpy())
+    hasil = {"n_metode": len(metode), "spearman_rho": rho, "peringkat_MAE": list(mae.mean().sort_values().index),
+             "peringkat_E_mag": list(emag.mean().sort_values().index)}
+    if peta is None:
+        hasil["CI95"] = None
+        return hasil
+    be = blok_ke_ep.drop_duplicates("block_id").merge(peta, on="episode_id", how="left")
+    kb = mae.index.to_series().map(be.set_index("block_id").klaster_id)
+    ke = emag.index.to_series().map(peta.set_index("episode_id").klaster_id)
+    assert kb.notna().all() and ke.notna().all()
+    ids = pd.Index(pd.unique(pd.concat([kb, ke])))
+    cb, ce = ids.get_indexer(kb), ids.get_indexer(ke)
+    W = _bobot_bootstrap(len(ids))
+    Sb = np.stack([np.bincount(cb, mae[m].to_numpy(), minlength=len(ids)) for m in metode], 1)
+    Nb = np.bincount(cb, minlength=len(ids)).astype(float)
+    Se = np.stack([np.bincount(ce, emag[m].to_numpy(), minlength=len(ids)) for m in metode], 1)
+    Ne = np.bincount(ce, minlength=len(ids)).astype(float)
+    mb, me = (W @ Sb) / (W @ Nb)[:, None], (W @ Se) / (W @ Ne)[:, None]
+    reps = np.array([spearman(mb[i], me[i]) for i in range(len(W))])
+    hasil.update(CI95=[float(np.quantile(reps, 0.025)), float(np.quantile(reps, 0.975))], replikasi=N_BOOT, seed=SEED)
+    return hasil
 
 
 def bootstrap_far_stasiun(dk: pd.DataFrame, model_ab: list[str]) -> pd.DataFrame:
@@ -186,13 +248,21 @@ def main(argv):
     DATA = ROOT / "results/dataset_v1" / periode
     KLASTER = berkas_klaster(periode)
     sha_eval = sha(ROOT / "scripts/evaluasi_puncak.py")
-    status = "sementara" if sha_eval != SHA_V4 else "final"
+    fver = ROOT / "results/verifikasi_evaluator_v1/ringkasan.json"
+    ver = json.loads(fver.read_text()) if fver.exists() else {}
+    if sha_eval == SHA_V4:
+        status = "final"
+    elif ver.get("kesetaraan_persamaan_rev08") == "terverifikasi" and ver.get("sha256_evaluasi_puncak") == sha_eval:
+        status = "terverifikasi_rev08"
+    else:
+        status = "sementara"
 
     pred = pd.read_parquet(fpred)
     metode = [c[5:] for c in pred.columns if c.startswith("yhat_")]
     assert not pred.duplicated(["block_id", "t_gmt"]).any()
     fp, fk = DATA / f"r{r_km}_protokol.parquet", DATA / f"r{r_km}_kontrol.parquet"
-    meta_kol = ["block_id", "t_gmt", "site_id", "k_jam", "L_jam", "y", "episode_id", "tipe", "posisi", "i_puncak", "xi"]
+    meta_kol = ["block_id", "t_gmt", "site_id", "k_jam", "L_jam", "y", "episode_id", "tipe", "posisi", "i_puncak", "xi",
+                "tet_n_valid"]
     p = pd.read_parquet(fp, columns=meta_kol)
     k = pd.read_parquet(fk, columns=["block_id", "t_gmt", "site_id", "k_jam", "L_jam", "y"])
     yhat = pred[["block_id", "t_gmt", "y"] + [f"yhat_{m}" for m in metode]].rename(columns={"y": "y_pred"})
@@ -217,7 +287,7 @@ def main(argv):
     x1 = d[d.xi == 1]
     epi = x1.groupby(["metode", "episode_id"], sort=False).agg(
         tipe=("tipe", "first"), site_id=("site_id", "first"), n_skenario=("xi", "size"),
-        **{k_: (k_, "mean") for k_ in METRIK_EP}).reset_index()
+        **{k_: (k_, "mean") for k_ in METRIK_DELTA}).reset_index()
     epi_ringkas = ringkas(epi, "episode", ["semua", "tipe"])
     entri_ringkas = ringkas(x1, "entri", ["semua", "tipe", "L", "posisi"])
     sens = ringkas(d.drop_duplicates(["block_id", "metode"]), "entri", ["semua", "tipe", "L"], awalan="sens_")
@@ -229,22 +299,32 @@ def main(argv):
                         "n_alarm_palsu": int(h.alarm_palsu.sum()), "FAR": h.alarm_palsu.mean()})
     far = pd.DataFrame(far)
 
-    # --- berpasangan A - B (episode), untuk setiap model yang punya varian A dan B ---
+    # --- berpasangan A - B, untuk setiap model yang punya varian A dan B ---
     model_ab = [m[:-1] for m in metode if m.endswith("A") and f"{m[:-1]}B" in metode]
-    ab, semua_pasang, semua_boot = None, [], []
+    peta = peta_klaster(pd.read_parquet(KLASTER), r_km) if KLASTER.exists() else None
+    ab, semua_pasang, semua_entri, boot_ep, boot_en = None, [], [], [], []
     boot_status = "tidak ada pasangan A/B"
+    kunci_en = ["block_id", "episode_id", "posisi"]
     for mdl in model_ab:
         a_ = epi[epi.metode == f"{mdl}A"].set_index("episode_id")
         b_ = epi[epi.metode == f"{mdl}B"].set_index("episode_id")
         pasang = a_[["tipe", "site_id", "n_skenario"]].copy()
-        for k_ in METRIK_EP:
+        for k_ in METRIK_DELTA:
             pasang[f"A_{k_}"], pasang[f"B_{k_}"] = a_[k_], b_.loc[a_.index, k_]
             pasang[f"d_{k_}"] = pasang[f"A_{k_}"] - pasang[f"B_{k_}"]
         pasang = pasang.reset_index().assign(model=mdl)
         semua_pasang.append(pasang)
+        ea = x1[x1.metode == f"{mdl}A"].set_index(kunci_en)
+        eb = x1[x1.metode == f"{mdl}B"].set_index(kunci_en).loc[ea.index]
+        en = ea[["tipe", "site_id", "L", "n_tetangga_min"]].copy()
+        for k_ in METRIK_DELTA:
+            en[f"A_{k_}"], en[f"B_{k_}"] = ea[k_].astype(float), eb[k_].astype(float)
+            en[f"d_{k_}"] = en[f"A_{k_}"] - en[f"B_{k_}"]
+        en = en.reset_index().assign(model=mdl, bin_tetangga=lambda z: bin_tetangga(z.n_tetangga_min))
+        semua_entri.append(en)
         rows = []
         for tipe, g in [("semua", pasang)] + list(pasang.groupby("tipe")):
-            for k_ in METRIK_EP:
+            for k_ in METRIK_DELTA:
                 dd = g[f"d_{k_}"]
                 rows.append({"model": mdl, "tipe": tipe, "metrik": k_, "n_episode": len(g),
                              "n_entri": int(g.n_skenario.sum()),
@@ -257,17 +337,36 @@ def main(argv):
                      "selisih_rata_A_min_B": float(pasang[pasang.tipe == "regional"].d_E_mag.mean()
                                                    - pasang[pasang.tipe == "lokal"].d_E_mag.mean())})
         ab = pd.concat([ab, pd.DataFrame(rows)], ignore_index=True)
-        if KLASTER.exists():
-            semua_boot.append(bootstrap_klaster(pasang, pd.read_parquet(KLASTER), r_km).assign(model=mdl))
+        if peta is not None:
+            st_tipe = [("semua", "semua"), ("tipe", "lokal"), ("tipe", "regional")]
+            boot_ep.append(bootstrap_klaster(pasang, peta, st_tipe, METRIK_DELTA).assign(model=mdl, unit="episode"))
+            st_en = st_tipe + [("L", v) for v in (6, 12, 24)] + \
+                [("posisi", v) for v in ("puncak_akhir", "puncak_tengah", "puncak_awal")] + \
+                [("bin_tetangga", lab) for _, _, lab in BIN_TETANGGA]
+            b_en = bootstrap_klaster(en, peta, st_en, METRIK_DELTA)
+            # strata silang tipe x (L, posisi, tetangga) untuk Gambar 7
+            for tipe in ("lokal", "regional"):
+                sub = en[en.tipe == tipe]
+                b_x = bootstrap_klaster(sub, peta, [("L", v) for v in (6, 12, 24)] +
+                                        [("posisi", v) for v in ("puncak_akhir", "puncak_tengah", "puncak_awal")] +
+                                        [("bin_tetangga", lab) for _, _, lab in BIN_TETANGGA], ["E_mag"])
+                b_en = pd.concat([b_en, b_x.assign(tipe_episode=tipe)], ignore_index=True)
+            boot_en.append(b_en.assign(model=mdl, unit="entri"))
     if model_ab:
-        if semua_boot:
-            pd.concat(semua_boot).assign(status=status).to_csv(out / "bootstrap_AB_klaster.csv", index=False)
-            boot_status = f"dihitung ({N_BOOT} replikasi, seed {SEED})"
+        if peta is not None:
+            pd.concat(boot_ep).assign(status=status).to_csv(out / "bootstrap_AB_klaster.csv", index=False)
+            pd.concat(boot_en).assign(status=status).to_csv(out / "bootstrap_AB_klaster_entri.csv", index=False)
+            boot_status = (f"dihitung ({N_BOOT} replikasi, seed {SEED}); unit episode (utama, bobot setara episode) dan "
+                           f"unit entri (pers. 21/23)")
         else:
             boot_status = f"TIDAK dihitung: peta klaster {KLASTER.relative_to(ROOT)} tidak tersedia"
         pd.concat(semua_pasang).to_parquet(out / "berpasangan_AB_episode.parquet", index=False)
+        pd.concat(semua_entri).to_parquet(out / "berpasangan_AB_entri.parquet", index=False)
         ab.assign(status=status).to_csv(out / "selisih_AB.csv", index=False)
     bootstrap_far_stasiun(dk, model_ab).assign(status=status).to_csv(out / "bootstrap_far_stasiun.csv", index=False)
+    blok_ep = d[d.metode == metode[0]][["block_id", "episode_id"]]
+    kor = korelasi_peringkat(blk_p, epi, blok_ep, peta, metode)
+    (out / "korelasi_peringkat_RQ4.json").write_text(json.dumps(kor, indent=2))
 
     # --- penelusuran ke hasil sebelumnya (baseline skrip 29, eksperimen Ridge), hanya validasi 50 km ---
     jejak = []
@@ -340,11 +439,16 @@ def main(argv):
             "cocok_v4": sha_eval == SHA_V4, "cocok_v5_adendum": sha_eval == SHA_V5_ADENDUM,
             "asal_versi": ("jelas: identik dengan hash adendum v5 §8" if sha_eval == SHA_V5_ADENDUM
                            else "TIDAK jelas: hash tidak cocok dengan v4 §7 maupun adendum v5 §8"),
-            "dampak_pada_fungsi_metrik": ("belum terverifikasi: adendum v5 §8 menyatakan perubahan hanya menambah periode "
-                                          "uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi "
-                                          "v4 (4527ff…) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang "
-                                          "kedua tambahan itu tidak menghasilkan hash v4"),
+            "dampak_pada_fungsi_metrik": (
+                "terverifikasi terhadap persamaan rev08: fungsi metrik identik dengan implementasi literal persamaan (3), "
+                "(15)-(20) pada 20.000 seri acak (results/verifikasi_evaluator_v1/ringkasan.json); berkas versi v4 "
+                "(4527ff…) tetap tidak tersedia untuk diff"
+                if status == "terverifikasi_rev08" else
+                "belum terverifikasi: berkas versi v4 tidak tersedia dan uji kesetaraan persamaan belum lulus"),
             "status_metrik_bergantung_skrip_evaluasi": status,
+            "peta_klaster": KLASTER.relative_to(ROOT).as_posix() if peta is not None else None,
+            "sha256_peta_klaster": sha(KLASTER) if peta is not None else None,
+            "korelasi_peringkat_RQ4": kor,
             "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
             "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
             "sha256_skrip_31": sha(Path(__file__)), "bootstrap_klaster": boot_status,

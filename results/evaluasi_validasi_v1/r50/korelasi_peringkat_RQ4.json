@@ -1,0 +1,38 @@
+{
+  "n_metode": 12,
+  "spearman_rho": 0.9300699300699302,
+  "peringkat_MAE": [
+    "LGBMB",
+    "MLPB",
+    "RFB",
+    "XGBB",
+    "RidgeB",
+    "IDW",
+    "RFA",
+    "LGBMA",
+    "MLPA",
+    "XGBA",
+    "RidgeA",
+    "LI"
+  ],
+  "peringkat_E_mag": [
+    "MLPB",
+    "XGBB",
+    "RFB",
+    "LGBMB",
+    "RidgeB",
+    "IDW",
+    "MLPA",
+    "RFA",
+    "LGBMA",
+    "XGBA",
+    "RidgeA",
+    "LI"
+  ],
+  "CI95": [
+    0.9090909090909092,
+    0.9860139860139862
+  ],
+  "replikasi": 2000,
+  "seed": 20261217
+}
