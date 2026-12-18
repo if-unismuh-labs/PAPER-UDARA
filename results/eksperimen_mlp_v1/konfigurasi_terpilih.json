@@ -1,0 +1,52 @@
+{
+  "A": {
+    "kandidat": 3,
+    "lapisan_tersembunyi": [
+      512,
+      256,
+      128
+    ],
+    "learning_rate": 0.0003,
+    "epoch": 1,
+    "n_parameter": 175617,
+    "n_masukan": 21,
+    "aktivasi": "ReLU",
+    "dropout": 0.0,
+    "optimizer": "AdamW",
+    "weight_decay": 1e-05,
+    "loss": "MSE (L2, selaras Ridge/XGBoost)",
+    "batch_size": 4096,
+    "epoch_maksimum": 40,
+    "kesabaran_epoch": 6,
+    "acak_batch": "permutasi per epoch dari torch.Generator(seed + epoch)",
+    "threads": 16,
+    "deterministik": "torch.use_deterministic_algorithms(True)",
+    "dtype": "float32",
+    "seed": 20261217
+  },
+  "B": {
+    "kandidat": 3,
+    "lapisan_tersembunyi": [
+      512,
+      256,
+      128
+    ],
+    "learning_rate": 0.0003,
+    "epoch": 5,
+    "n_parameter": 184833,
+    "n_masukan": 39,
+    "aktivasi": "ReLU",
+    "dropout": 0.0,
+    "optimizer": "AdamW",
+    "weight_decay": 1e-05,
+    "loss": "MSE (L2, selaras Ridge/XGBoost)",
+    "batch_size": 4096,
+    "epoch_maksimum": 40,
+    "kesabaran_epoch": 6,
+    "acak_batch": "permutasi per epoch dari torch.Generator(seed + epoch)",
+    "threads": 16,
+    "deterministik": "torch.use_deterministic_algorithms(True)",
+    "dtype": "float32",
+    "seed": 20261217
+  }
+}
