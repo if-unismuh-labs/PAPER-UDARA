@@ -1,0 +1,23 @@
+besaran,nilai
+stasiun target dengan >= 1 entri episode,670.0
+stasiun dengan blok kontrol,744.0
+entri episode L/R (semua),54047.0
+blok fisik unik,53941.0
+entri xi = 1,51550.0
+episode dengan >= 1 entri xi = 1,6310.0
+  lokal,3453.0
+  regional,2857.0
+  indeterminate (tidak masuk sampel L/R),0.0
+blok kontrol,48199.0
+"entri xi = 1, L = 6 h, late (f = 0.75)",6160.0
+"entri xi = 1, L = 6 h, central (f = 0.50)",6205.0
+"entri xi = 1, L = 6 h, early (f = 0.25)",6185.0
+"entri xi = 1, L = 12 h, late (f = 0.75)",5716.0
+"entri xi = 1, L = 12 h, central (f = 0.50)",5875.0
+"entri xi = 1, L = 12 h, early (f = 0.25)",5927.0
+"entri xi = 1, L = 24 h, late (f = 0.75)",5068.0
+"entri xi = 1, L = 24 h, central (f = 0.50)",5160.0
+"entri xi = 1, L = 24 h, early (f = 0.25)",5254.0
+tetangga valid minimum per blok (entri xi = 1): median,9.0
+  kuartil bawah,5.0
+  kuartil atas,12.0

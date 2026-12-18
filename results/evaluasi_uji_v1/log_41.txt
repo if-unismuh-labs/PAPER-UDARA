@@ -1,0 +1,66 @@
+                              unit       r50      r100  bersama
+                        entri xi=1 33960.000 51550.000    30804
+          episode (>=1 entri xi=1)  4129.000  6310.000     3742
+      episode bersama lokal->lokal       NaN       NaN     1821
+   episode bersama lokal->regional       NaN       NaN        5
+   episode bersama regional->lokal       NaN       NaN       74
+episode bersama regional->regional       NaN       NaN     1842
+                      blok kontrol 31412.000 48199.000       66
+model  r_km           kelompok  n_episode  delta_E_mag_A_min_B  median  porsi_B_lebih_kecil
+ LGBM    50              semua       3742               11.602   4.090                0.758
+ LGBM    50       lokal->lokal       1821                2.889   1.141                0.604
+ LGBM    50    lokal->regional          5                3.956   2.291                0.600
+ LGBM    50    regional->lokal         74                6.142   5.077                0.838
+ LGBM    50 regional->regional       1842               20.454   7.899                0.908
+ LGBM   100              semua       3742               11.728   4.141                0.764
+ LGBM   100       lokal->lokal       1821                2.939   1.090                0.606
+ LGBM   100    lokal->regional          5                3.547   2.894                0.800
+ LGBM   100    regional->lokal         74                6.174   4.937                0.878
+ LGBM   100 regional->regional       1842               20.662   8.317                0.915
+  MLP    50              semua       3742               13.735   4.563                0.791
+  MLP    50       lokal->lokal       1821                3.926   1.876                0.663
+  MLP    50    lokal->regional          5                4.055   2.442                0.800
+  MLP    50    regional->lokal         74                5.207   3.528                0.851
+  MLP    50 regional->regional       1842               23.802   8.070                0.915
+  MLP   100              semua       3742               15.160   4.544                0.803
+  MLP   100       lokal->lokal       1821                4.533   1.980                0.691
+  MLP   100    lokal->regional          5                5.283   3.333                1.000
+  MLP   100    regional->lokal         74                6.381   3.653                0.892
+  MLP   100 regional->regional       1842               26.045   8.288                0.910
+   RF    50              semua       3742               13.242   4.547                0.787
+   RF    50       lokal->lokal       1821                3.958   1.794                0.647
+   RF    50    lokal->regional          5                4.569   3.555                0.600
+   RF    50    regional->lokal         74                7.068   5.035                0.878
+   RF    50 regional->regional       1842               22.692   8.378                0.922
+   RF   100              semua       3742               13.246   4.548                0.794
+   RF   100       lokal->lokal       1821                4.193   1.677                0.661
+   RF   100    lokal->regional          5                4.777   3.026                0.800
+   RF   100    regional->lokal         74                7.041   4.551                0.919
+   RF   100 regional->regional       1842               22.467   8.397                0.921
+Ridge    50              semua       3742               17.841   6.387                0.811
+Ridge    50       lokal->lokal       1821                4.770   2.481                0.687
+Ridge    50    lokal->regional          5                5.519   3.845                0.800
+Ridge    50    regional->lokal         74               10.240   8.777                0.946
+Ridge    50 regional->regional       1842               31.103  11.693                0.929
+Ridge   100              semua       3742               17.066   6.292                0.825
+Ridge   100       lokal->lokal       1821                4.729   2.551                0.711
+Ridge   100    lokal->regional          5                6.293   3.413                1.000
+Ridge   100    regional->lokal         74                9.227   7.413                0.959
+Ridge   100 regional->regional       1842               29.607  11.509                0.932
+  XGB    50              semua       3742               14.074   5.786                0.861
+  XGB    50       lokal->lokal       1821                5.809   3.394                0.786
+  XGB    50    lokal->regional          5                5.213   3.778                0.600
+  XGB    50    regional->lokal         74                8.390   6.965                0.946
+  XGB    50 regional->regional       1842               22.497   9.297                0.932
+  XGB   100              semua       3742               13.919   5.612                0.862
+  XGB   100       lokal->lokal       1821                5.736   3.421                0.792
+  XGB   100    lokal->regional          5                5.343   4.041                0.800
+  XGB   100    regional->lokal         74                8.689   6.607                0.946
+  XGB   100 regional->regional       1842               22.242   9.363                0.927
+manifest kunci manifest_kunci_2026-12-18.json cocok (20 model)
+uji r50 protokol: 489,702 baris entri -> 488,166 jam fisik unik
+uji r50 kontrol: 439,434 baris entri -> 439,434 jam fisik unik
+r50: 927,600 jam uji diprediksi, 12 metode
+uji r100 protokol: 742,008 baris entri -> 739,854 jam fisik unik
+uji r100 kontrol: 674,262 baris entri -> 674,262 jam fisik unik
+r100: 1,414,116 jam uji diprediksi, 12 metode

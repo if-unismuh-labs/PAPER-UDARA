@@ -1,0 +1,9 @@
+metrik,unit_1,n_1,unit_2,n_2
+MAE/RMSE per jam (utama),blok fisik unik protokol,35503,jam,488166.0
+MAE/RMSE per jam blok kontrol,blok kontrol,31412,jam,439434.0
+puncak per episode (utama),episode unik dengan >=1 entri xi=1,4129,entri xi=1,33960.0
+puncak per episode lokal,episode,1877,entri xi=1,15387.0
+puncak per episode regional,episode,2252,entri xi=1,18573.0
+puncak per entri (pelengkap),entri xi=1,33960,entri L/R total,35577.0
+sensitivitas y_maks_blok,blok fisik unik,35503,-,
+alarm palsu (FAR),blok kontrol,31412,stasiun,495.0

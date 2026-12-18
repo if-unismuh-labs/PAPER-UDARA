@@ -1,0 +1,11 @@
+r_km,uji,lulus,detail
+50,batas split 2024-01-01..2025-12-31,True,2024-01-01 01:00:00 .. 2025-12-31 22:00:00
+50,L baris per blok (k_jam 0..L-1),True,"66,915 blok"
+50,tepi blok valid,True,
+50,>= 3 tetangga valid tiap jam,True,min 3.0
+50,residual = y - li,True,
+100,batas split 2024-01-01..2025-12-31,True,2024-01-01 01:00:00 .. 2025-12-31 22:00:00
+100,L baris per blok (k_jam 0..L-1),True,"102,140 blok"
+100,tepi blok valid,True,
+100,>= 3 tetangga valid tiap jam,True,min 3.0
+100,residual = y - li,True,

@@ -1,0 +1,8 @@
+unit,r50,r100,bersama
+entri xi=1,33960.0,51550.0,30804
+episode (>=1 entri xi=1),4129.0,6310.0,3742
+episode bersama lokal->lokal,,,1821
+episode bersama lokal->regional,,,5
+episode bersama regional->lokal,,,74
+episode bersama regional->regional,,,1842
+blok kontrol,31412.0,48199.0,66
