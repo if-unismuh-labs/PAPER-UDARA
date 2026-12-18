@@ -1,0 +1,3 @@
+# Model RF (~265 MB/berkas) melebihi batas GitHub; disimpan lokal, hash di manifest
+results/eksperimen_rf_v1/model_rf_*.joblib
+results/sensitivitas_r100_v1/model/RF_*.joblib

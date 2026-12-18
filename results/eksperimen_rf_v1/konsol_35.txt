@@ -1,0 +1,49 @@
+21:33:49 mulai; konfigurasi sha256 244e13244c3db73856e20178a2545f1c2ccb0ff701159b208d9cdcc041693669
+21:33:57 latih r50: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+21:33:57 validasi r50 protokol: 324,600 baris entri -> 322,758 jam fisik unik
+21:33:58 validasi r50 kontrol: 176,598 baris entri -> 176,598 jam fisik unik
+21:35:47 A k0 {'min_samples_leaf': 20, 'max_features': 0.33}: MAE rata blok 13.0216 (98 s, RSS puncak 4.2 GB)
+21:39:13 A k1 {'min_samples_leaf': 20, 'max_features': 0.67}: MAE rata blok 13.0842 (205 s, RSS puncak 4.2 GB)
+21:40:36 A k2 {'min_samples_leaf': 100, 'max_features': 0.33}: MAE rata blok 13.1603 (82 s, RSS puncak 4.2 GB)
+21:43:29 A k3 {'min_samples_leaf': 100, 'max_features': 0.67}: MAE rata blok 13.1685 (173 s, RSS puncak 4.2 GB)
+21:47:17 B k0 {'min_samples_leaf': 20, 'max_features': 0.33}: MAE rata blok 8.4936 (213 s, RSS puncak 4.5 GB)
+21:54:44 B k1 {'min_samples_leaf': 20, 'max_features': 0.67}: MAE rata blok 8.5150 (445 s, RSS puncak 4.5 GB)
+21:57:44 B k2 {'min_samples_leaf': 100, 'max_features': 0.33}: MAE rata blok 8.5599 (178 s, RSS puncak 4.5 GB)
+22:03:54 B k3 {'min_samples_leaf': 100, 'max_features': 0.67}: MAE rata blok 8.5369 (369 s, RSS puncak 4.5 GB)
+22:03:59 A: terpilih k0 {'min_samples_leaf': 20, 'max_features': 0.33}; reproduksi model dimuat ulang, selisih maksimum = 4.263256414560601e-14
+Traceback (most recent call last):
+  File "/workspaces/PAPER-UDARA/scripts/35_latih_rf.py", line 109, in <module>
+    main()
+    ~~~~^^
+  File "/workspaces/PAPER-UDARA/scripts/35_latih_rf.py", line 92, in main
+    assert dmax == 0.0
+           ^^^^^^^^^^^
+AssertionError
+22:04:22 mulai; konfigurasi sha256 244e13244c3db73856e20178a2545f1c2ccb0ff701159b208d9cdcc041693669
+22:04:30 latih r50: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+22:04:30 validasi r50 protokol: 324,600 baris entri -> 322,758 jam fisik unik
+22:04:30 validasi r50 kontrol: 176,598 baris entri -> 176,598 jam fisik unik
+22:04:30 A k0 sudah selesai, dilewati
+22:04:30 A k1 sudah selesai, dilewati
+22:04:30 A k2 sudah selesai, dilewati
+22:04:30 A k3 sudah selesai, dilewati
+22:04:30 B k0 sudah selesai, dilewati
+22:04:30 B k1 sudah selesai, dilewati
+22:04:30 B k2 sudah selesai, dilewati
+22:04:30 B k3 sudah selesai, dilewati
+22:05:00 A: terpilih k0 {'min_samples_leaf': 20, 'max_features': 0.33}; muat ulang n_jobs=1 dua kali, selisih maksimum = 0.0; vs prediksi kandidat paralel = 3.55e-14
+07:29:50 mulai; konfigurasi sha256 244e13244c3db73856e20178a2545f1c2ccb0ff701159b208d9cdcc041693669
+07:30:07 latih r50: 2,169,978 -> 2,166,300 baris (3,678 salinan identik dibuang)
+07:30:08 validasi r50 protokol: 324,600 baris entri -> 322,758 jam fisik unik
+07:30:09 validasi r50 kontrol: 176,598 baris entri -> 176,598 jam fisik unik
+07:30:09 A k0 sudah selesai, dilewati
+07:30:09 A k1 sudah selesai, dilewati
+07:30:09 A k2 sudah selesai, dilewati
+07:30:09 A k3 sudah selesai, dilewati
+07:30:09 B k0 sudah selesai, dilewati
+07:30:09 B k1 sudah selesai, dilewati
+07:30:09 B k2 sudah selesai, dilewati
+07:30:09 B k3 sudah selesai, dilewati
+07:30:54 A: terpilih k0 {'min_samples_leaf': 20, 'max_features': 0.33}; muat ulang n_jobs=1 dua kali, selisih maksimum = 0.0; vs prediksi kandidat paralel = 3.55e-14
+07:31:46 B: terpilih k0 {'min_samples_leaf': 20, 'max_features': 0.33}; muat ulang n_jobs=1 dua kali, selisih maksimum = 0.0; vs prediksi kandidat paralel = 5.68e-14
+07:31:46 selesai

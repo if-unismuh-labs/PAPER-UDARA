@@ -1,0 +1,26 @@
+{
+  "A": {
+    "kandidat": 0,
+    "min_samples_leaf": 20,
+    "max_features": 0.33,
+    "n_estimators": 150,
+    "max_samples": 0.5,
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "n_jobs": 16,
+    "random_state": 20261217
+  },
+  "B": {
+    "kandidat": 0,
+    "min_samples_leaf": 20,
+    "max_features": 0.33,
+    "n_estimators": 150,
+    "max_samples": 0.5,
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "n_jobs": 16,
+    "random_state": 20261217
+  }
+}

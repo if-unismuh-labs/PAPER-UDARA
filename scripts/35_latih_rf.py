@@ -85,11 +85,17 @@ def main():
         ki = int(g.kandidat.iloc[0])
         m = joblib.load(OUT / f"model_rf_{konf}.joblib")
         assert m["kandidat"] == ki, (konf, m["kandidat"], ki)
-        r = m["pipeline"].predict(val[fitur[konf]].to_numpy(np.float32))
+        # prediksi paralel sklearn menjumlahkan pohon dengan urutan tak tetap (selisih ~1e-14);
+        # prediksi final memakai n_jobs = 1 agar deterministik dan dapat direproduksi persis
+        m["pipeline"].named_steps["rf"].n_jobs = 1
+        Xv = val[fitur[konf]].to_numpy(np.float32)
+        r = m["pipeline"].predict(Xv)
+        r_ulang = joblib.load(OUT / f"model_rf_{konf}.joblib")["pipeline"].set_params(rf__n_jobs=1).predict(Xv)
         r0 = pd.read_parquet(OUT / "prediksi_kandidat" / f"{konf}_k{ki}.parquet").resid.to_numpy()
-        dmax = float(np.abs(r - r0).max())
-        log(f"{konf}: terpilih k{ki} {kandidat[ki]}; reproduksi model dimuat ulang, selisih maksimum = {dmax}")
-        assert dmax == 0.0
+        dmax, dpar = float(np.abs(r - r_ulang).max()), float(np.abs(r - r0).max())
+        log(f"{konf}: terpilih k{ki} {kandidat[ki]}; muat ulang n_jobs=1 dua kali, selisih maksimum = {dmax}; "
+            f"vs prediksi kandidat paralel = {dpar:.2e}")
+        assert dmax == 0.0 and dpar < 1e-9
         pred[f"resid_rf_{konf}"] = r
         pred[f"yhat_RF{konf}"] = val.li.to_numpy(np.float64) + r
         terpilih[konf] = {"kandidat": ki, **kandidat[ki], **cfg["parameter_tetap"]}

@@ -1,13 +1,14 @@
-"""Menilai prediksi validasi yang tersimpan (tanpa melatih ulang). Definisi metrik dari scripts/evaluasi_puncak.py.
+"""Menilai prediksi yang tersimpan (tanpa melatih ulang). Definisi metrik dari scripts/evaluasi_puncak.py.
 
-Pemakaian: python scripts/31_evaluasi_prediksi.py [berkas_prediksi] [folder_keluaran]
-  bawaan: results/eksperimen_ridge_v1/prediksi_validasi_r50.parquet -> results/eksperimen_ridge_v1/evaluasi/
+Pemakaian: python scripts/31_evaluasi_prediksi.py [berkas_prediksi] [folder_keluaran] [--r=50|100] [--periode=validasi|uji]
+  bawaan: results/eksperimen_ridge_v1/prediksi_validasi_r50.parquet -> results/eksperimen_ridge_v1/evaluasi/, r=50, validasi
 Kolom metode = semua kolom berawalan `yhat_`.
 
 Ringkasan utama:
   - per jam: MAE/RMSE per blok fisik unik, lalu rata-rata antarblok (pelengkap: gabungan semua jam)
   - puncak: rata-rata skenario xi = 1 di dalam episode, lalu bobot setara antar-episode (pelengkap: per entri)
-  - alarm palsu: blok kontrol, persamaan (20)
+  - alarm palsu: blok kontrol, persamaan (20); CI bootstrap per stasiun (v4 §4)
+  - selisih A - B per episode; CI bootstrap per klaster peristiwa bila peta klaster tersedia (v4 §5)
 """
 from __future__ import annotations
 
@@ -23,13 +24,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evaluasi_puncak as ep  # noqa: E402
 
 ROOT = ep.ROOT
-DATA = ROOT / "results/dataset_v1/validasi"
 SHA_V4 = "4527ff6075c2708f53b285f840ea0b6e45d79ef80410e0280203f3e992495a77"
 SHA_V5_ADENDUM = "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7"
-KLASTER = ROOT / "results/kelayakan_v4/validasi/klaster_episode.parquet"
 N_BOOT, SEED = 2000, 20261217
-PENYEBUT_V4 = {"entri": 23632, "xi1": 22272, "kontrol": 12619}
+# (entri L/R, entri xi = 1, blok kontrol) menurut protokol v4 §2/§4 dan adendum v5 §8
+PENYEBUT_ACUAN = {("validasi", 50): (23632, 22272, 12619), ("validasi", 100): (37270, 35222, 20833),
+                  ("uji", 50): (35577, 33960, 31412), ("uji", 100): (54047, 51550, 48199)}
 METRIK_EP = ["E_mag", "bias_mag", "E_time", "E_dur", "terlewat"]
+
+
+def berkas_klaster(periode: str) -> Path:
+    return ROOT / f"results/kelayakan_v4/{periode}/klaster_episode.parquet"
 
 
 def sha(p: Path) -> str:
@@ -111,35 +116,82 @@ def ringkas(d: pd.DataFrame, unit: str, strata: list[str], awalan: str = "") -> 
     return pd.DataFrame(out)
 
 
-def bootstrap_klaster(pas: pd.DataFrame, kl: pd.DataFrame) -> pd.DataFrame:
-    """Bootstrap berpasangan per klaster: rata-rata episode dari selisih A - B, per strata tipe."""
-    pas = pas.merge(kl[["episode_id", "klaster_id"]], on="episode_id", how="left", validate="m:1")
-    assert pas.klaster_id.notna().all()
+def _bobot_bootstrap(n_unit: int) -> np.ndarray:
     rng = np.random.default_rng(SEED)
+    idx = rng.integers(0, n_unit, size=(N_BOOT, n_unit))
+    return np.stack([np.bincount(r, minlength=n_unit) for r in idx]).astype(np.float64)
+
+
+def bootstrap_klaster(pas: pd.DataFrame, kl: pd.DataFrame, r: int) -> pd.DataFrame:
+    """Bootstrap berpasangan per klaster peristiwa (v4 §5): satu set bobot klaster per replikasi dipakai bersama untuk
+    semua strata, sehingga pasangan A/B dan selisih regional - lokal tetap berpasangan di dalam replikasi."""
+    if "r_km" in kl.columns:
+        kl = kl[kl.r_km.astype(int) == r]
+    kol = "klaster_id" if "klaster_id" in kl.columns else next(c for c in kl.columns if "klaster" in c)
+    pas = pas.merge(kl[["episode_id", kol]].rename(columns={kol: "klaster_id"}), on="episode_id", how="left",
+                    validate="m:1")
+    assert pas.klaster_id.notna().all(), "ada episode tanpa klaster"
+    kode, ids = pd.factorize(pas.klaster_id)
+    W = _bobot_bootstrap(len(ids))
     out = []
-    for tipe, g in [("semua", pas)] + list(pas.groupby("tipe")):
-        ids = g.klaster_id.unique()
-        for k in METRIK_EP:
-            s = g.groupby("klaster_id")[f"d_{k}"].agg(["sum", "size"]).loc[ids]
-            idx = rng.integers(0, len(ids), size=(N_BOOT, len(ids)))
-            rep = s["sum"].to_numpy()[idx].sum(1) / s["size"].to_numpy()[idx].sum(1)
-            out.append({"tipe": tipe, "metrik": k, "n_klaster": len(ids), "n_episode": len(g),
-                        "selisih_A_min_B": g[f"d_{k}"].mean(), "CI95_bawah": np.quantile(rep, 0.025),
-                        "CI95_atas": np.quantile(rep, 0.975), "replikasi": N_BOOT, "seed": SEED})
+    for k in METRIK_EP:
+        rep = {}
+        for tipe in ("semua", "lokal", "regional"):
+            m = np.ones(len(pas), bool) if tipe == "semua" else (pas.tipe == tipe).to_numpy()
+            S = np.bincount(kode[m], pas[f"d_{k}"].to_numpy(float)[m], minlength=len(ids))
+            N = np.bincount(kode[m], minlength=len(ids)).astype(float)
+            rep[tipe] = (W @ S) / (W @ N)
+            out.append({"tipe": tipe, "metrik": k, "n_klaster": int((N > 0).sum()), "n_episode": int(m.sum()),
+                        "selisih_A_min_B": float(S.sum() / N.sum()), "CI95_bawah": np.quantile(rep[tipe], 0.025),
+                        "CI95_atas": np.quantile(rep[tipe], 0.975), "replikasi": N_BOOT, "seed": SEED})
+        d = rep["regional"] - rep["lokal"]
+        g = pas.groupby("tipe")[f"d_{k}"].mean()
+        out.append({"tipe": "regional_min_lokal", "metrik": k, "n_klaster": len(ids), "n_episode": len(pas),
+                    "selisih_A_min_B": float(g["regional"] - g["lokal"]), "CI95_bawah": np.quantile(d, 0.025),
+                    "CI95_atas": np.quantile(d, 0.975), "replikasi": N_BOOT, "seed": SEED})
+    return pd.DataFrame(out)
+
+
+def bootstrap_far_stasiun(dk: pd.DataFrame, model_ab: list[str]) -> pd.DataFrame:
+    """CI FAR dan ΔFAR = FAR_A - FAR_B dengan bootstrap per stasiun (v4 §4), bobot stasiun sama untuk semua metode."""
+    kode, ids = pd.factorize(dk.site_id)
+    dk = dk.assign(_s=kode)
+    W = _bobot_bootstrap(len(ids))
+    rep, out = {}, []
+    for m, g in dk.groupby("metode", sort=False):
+        a = np.bincount(g._s, g.alarm_palsu.astype(float), minlength=len(ids))
+        n = np.bincount(g._s, minlength=len(ids)).astype(float)
+        rep[m] = (W @ a) / (W @ n)
+        out.append({"besaran": "FAR", "metode": m, "n_stasiun": int((n > 0).sum()), "n_blok_kontrol": int(n.sum()),
+                    "nilai": a.sum() / n.sum(), "CI95_bawah": np.quantile(rep[m], 0.025),
+                    "CI95_atas": np.quantile(rep[m], 0.975), "replikasi": N_BOOT, "seed": SEED})
+    for mdl in model_ab:
+        d = rep[f"{mdl}A"] - rep[f"{mdl}B"]
+        nA = int(dk[(dk.metode == f"{mdl}A")].alarm_palsu.sum())
+        nB = int(dk[(dk.metode == f"{mdl}B")].alarm_palsu.sum())
+        n = int((dk.metode == f"{mdl}A").sum())
+        out.append({"besaran": "ΔFAR = A - B", "metode": mdl, "n_stasiun": len(ids), "n_blok_kontrol": n,
+                    "selisih_alarm_A_min_B": nA - nB, "nilai": (nA - nB) / n, "CI95_bawah": np.quantile(d, 0.025),
+                    "CI95_atas": np.quantile(d, 0.975), "replikasi": N_BOOT, "seed": SEED})
     return pd.DataFrame(out)
 
 
 def main(argv):
+    opsi = dict(a[2:].split("=", 1) for a in argv if a.startswith("--"))
+    argv = [a for a in argv if not a.startswith("--")]
+    r_km, periode = int(opsi.get("r", 50)), opsi.get("periode", "validasi")
     fpred = Path(argv[0]).resolve() if argv else ROOT / "results/eksperimen_ridge_v1/prediksi_validasi_r50.parquet"
     out = Path(argv[1]).resolve() if len(argv) > 1 else fpred.parent / "evaluasi"
     out.mkdir(parents=True, exist_ok=True)
+    DATA = ROOT / "results/dataset_v1" / periode
+    KLASTER = berkas_klaster(periode)
     sha_eval = sha(ROOT / "scripts/evaluasi_puncak.py")
     status = "sementara" if sha_eval != SHA_V4 else "final"
 
     pred = pd.read_parquet(fpred)
     metode = [c[5:] for c in pred.columns if c.startswith("yhat_")]
     assert not pred.duplicated(["block_id", "t_gmt"]).any()
-    fp, fk = DATA / "r50_protokol.parquet", DATA / "r50_kontrol.parquet"
+    fp, fk = DATA / f"r{r_km}_protokol.parquet", DATA / f"r{r_km}_kontrol.parquet"
     meta_kol = ["block_id", "t_gmt", "site_id", "k_jam", "L_jam", "y", "episode_id", "tipe", "posisi", "i_puncak", "xi"]
     p = pd.read_parquet(fp, columns=meta_kol)
     k = pd.read_parquet(fk, columns=["block_id", "t_gmt", "site_id", "k_jam", "L_jam", "y"])
@@ -159,7 +211,9 @@ def main(argv):
     dk = eval_kontrol(k, metode)
     n_ent = len(d) // len(metode)
     n_xi = int((d[d.metode == metode[0]].xi == 1).sum())
-    assert (n_ent, n_xi, dk.block_id.nunique()) == (PENYEBUT_V4["entri"], PENYEBUT_V4["xi1"], PENYEBUT_V4["kontrol"])
+    acuan_n = PENYEBUT_ACUAN.get((periode, r_km))
+    assert acuan_n is None or (n_ent, n_xi, dk.block_id.nunique()) == acuan_n, \
+        f"penyebut {(n_ent, n_xi, dk.block_id.nunique())} != acuan {acuan_n}"
     x1 = d[d.xi == 1]
     epi = x1.groupby(["metode", "episode_id"], sort=False).agg(
         tipe=("tipe", "first"), site_id=("site_id", "first"), n_skenario=("xi", "size"),
@@ -198,9 +252,13 @@ def main(argv):
                              "selisih_rata_A_min_B": dd.mean(), "selisih_median_A_min_B": dd.median(),
                              "porsi_B_lebih_kecil": (dd > 0).mean(), "porsi_seri": (dd == 0).mean(),
                              "porsi_A_lebih_kecil": (dd < 0).mean()})
+        rows.append({"model": mdl, "tipe": "regional_min_lokal", "metrik": "E_mag",
+                     "n_episode": len(pasang), "n_entri": int(pasang.n_skenario.sum()),
+                     "selisih_rata_A_min_B": float(pasang[pasang.tipe == "regional"].d_E_mag.mean()
+                                                   - pasang[pasang.tipe == "lokal"].d_E_mag.mean())})
         ab = pd.concat([ab, pd.DataFrame(rows)], ignore_index=True)
         if KLASTER.exists():
-            semua_boot.append(bootstrap_klaster(pasang, pd.read_parquet(KLASTER)).assign(model=mdl))
+            semua_boot.append(bootstrap_klaster(pasang, pd.read_parquet(KLASTER), r_km).assign(model=mdl))
     if model_ab:
         if semua_boot:
             pd.concat(semua_boot).assign(status=status).to_csv(out / "bootstrap_AB_klaster.csv", index=False)
@@ -209,11 +267,13 @@ def main(argv):
             boot_status = f"TIDAK dihitung: peta klaster {KLASTER.relative_to(ROOT)} tidak tersedia"
         pd.concat(semua_pasang).to_parquet(out / "berpasangan_AB_episode.parquet", index=False)
         ab.assign(status=status).to_csv(out / "selisih_AB.csv", index=False)
+    bootstrap_far_stasiun(dk, model_ab).assign(status=status).to_csv(out / "bootstrap_far_stasiun.csv", index=False)
 
-    # --- penelusuran ke hasil sebelumnya (baseline skrip 29, eksperimen Ridge) ---
+    # --- penelusuran ke hasil sebelumnya (baseline skrip 29, eksperimen Ridge), hanya validasi 50 km ---
     jejak = []
-    for fb in [ROOT / "results/baseline_v4/validasi_r50/per_entri.parquet",
-               ROOT / "results/eksperimen_ridge_v1/evaluasi/per_entri.parquet"]:
+    acuan = [ROOT / "results/baseline_v4/validasi_r50/per_entri.parquet",
+             ROOT / "results/eksperimen_ridge_v1/evaluasi/per_entri.parquet"] if (periode, r_km) == ("validasi", 50) else []
+    for fb in acuan:
         if not fb.exists() or fb.parent == out:
             continue
         b0 = pd.read_parquet(fb)
@@ -273,7 +333,8 @@ def main(argv):
     dk.to_parquet(out / "per_blok_kontrol.parquet", index=False)
     pd.concat([blk_p, blk_k]).to_parquet(out / "per_blok_jam.parquet", index=False)
 
-    info = {"prediksi": fpred.relative_to(ROOT).as_posix(), "sha256_prediksi": sha(fpred),
+    info = {"periode": periode, "r_km": r_km, "penyebut_acuan_protokol": acuan_n,
+            "prediksi": fpred.relative_to(ROOT).as_posix(), "sha256_prediksi": sha(fpred),
             "skrip_evaluasi": "scripts/evaluasi_puncak.py", "sha256_skrip_evaluasi_aktual": sha_eval,
             "sha256_v4_par7": SHA_V4, "sha256_v5_adendum_par8": SHA_V5_ADENDUM,
             "cocok_v4": sha_eval == SHA_V4, "cocok_v5_adendum": sha_eval == SHA_V5_ADENDUM,

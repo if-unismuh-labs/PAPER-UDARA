@@ -1,0 +1,8 @@
+{"konfigurasi": "A", "kandidat": 0, "min_samples_leaf": 20, "max_features": 0.33, "skor": 13.02156627687252, "skor_bulat4": 13.0216, "detik_fit": 98.00179420600034, "rss_puncak_gb": 4.211483001708984, "disimpan_sebagai_terbaik": true}
+{"konfigurasi": "A", "kandidat": 1, "min_samples_leaf": 20, "max_features": 0.67, "skor": 13.084170095140859, "skor_bulat4": 13.0842, "detik_fit": 204.59956568600046, "rss_puncak_gb": 4.211483001708984}
+{"konfigurasi": "A", "kandidat": 2, "min_samples_leaf": 100, "max_features": 0.33, "skor": 13.160262175406139, "skor_bulat4": 13.1603, "detik_fit": 81.69480976699924, "rss_puncak_gb": 4.211483001708984}
+{"konfigurasi": "A", "kandidat": 3, "min_samples_leaf": 100, "max_features": 0.67, "skor": 13.16849749414017, "skor_bulat4": 13.1685, "detik_fit": 172.61668546000055, "rss_puncak_gb": 4.211483001708984}
+{"konfigurasi": "B", "kandidat": 0, "min_samples_leaf": 20, "max_features": 0.33, "skor": 8.49361207623208, "skor_bulat4": 8.4936, "detik_fit": 212.73229840099975, "rss_puncak_gb": 4.459346771240234, "disimpan_sebagai_terbaik": true}
+{"konfigurasi": "B", "kandidat": 1, "min_samples_leaf": 20, "max_features": 0.67, "skor": 8.514950099711323, "skor_bulat4": 8.515, "detik_fit": 445.0751387040009, "rss_puncak_gb": 4.459346771240234}
+{"konfigurasi": "B", "kandidat": 2, "min_samples_leaf": 100, "max_features": 0.33, "skor": 8.55994271046177, "skor_bulat4": 8.5599, "detik_fit": 178.36471246699875, "rss_puncak_gb": 4.459346771240234}
+{"konfigurasi": "B", "kandidat": 3, "min_samples_leaf": 100, "max_features": 0.67, "skor": 8.536916970902967, "skor_bulat4": 8.5369, "detik_fit": 369.17295812700104, "rss_puncak_gb": 4.459346771240234}

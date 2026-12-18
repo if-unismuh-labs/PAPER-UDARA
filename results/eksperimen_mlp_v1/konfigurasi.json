@@ -1,0 +1,29 @@
+{
+  "eksperimen": "mlp_v1",
+  "ditulis": "2026-12-17, sebelum fit pertama",
+  "versi_torch": "2.16.0+cpu",
+  "radius_km": 50,
+  "data": "identik dengan eksperimen sebelumnya: latih 2016-2022 (episode_geser + acak + kontrol), dedup (block_id, t_gmt) -> 2.166.300 baris; validasi 2023 protokol + kontrol; uji 2024-2025 tidak dibaca",
+  "fitur": "kamus_fitur.csv v5: A = 21, B = 39 (urutan kamus); kunci baris A dan B identik",
+  "target": "y_resid_li distandardisasi dengan rata-rata dan simpangan baku data latih; y_hat = li + (keluaran * sd + rata)",
+  "praproses": "SimpleImputer(median) lalu StandardScaler, keduanya fit hanya pada data latih",
+  "seed": 20261217,
+  "parameter_tetap": {
+    "aktivasi": "ReLU", "dropout": 0.0, "optimizer": "AdamW", "weight_decay": 1e-5, "loss": "MSE (L2, selaras Ridge/XGBoost)",
+    "batch_size": 4096, "epoch_maksimum": 40, "kesabaran_epoch": 6, "acak_batch": "permutasi per epoch dari torch.Generator(seed + epoch)",
+    "threads": 16, "deterministik": "torch.use_deterministic_algorithms(True)", "dtype": "float32"
+  },
+  "ruang_pencarian": {
+    "lapisan_tersembunyi": [[256, 256], [512, 256, 128]],
+    "learning_rate": [0.001, 0.0003]
+  },
+  "anggaran_tuning": "grid penuh 2 x 2 = 4 kandidat, sama untuk A dan B (setara anggaran RF)",
+  "early_stopping": "setelah tiap epoch dihitung MAE rata-rata per blok fisik pada blok episode validasi 2023 (23.545 blok, bobot setara); checkpoint terbaik disimpan; berhenti bila tidak ada perbaikan skor bulat 4 desimal selama 6 epoch",
+  "aturan_pemilihan": {
+    "epoch_dalam_kandidat": "epoch PALING AWAL dengan skor bulat 4 desimal minimum",
+    "antarkandidat": "skor bulat 4 desimal minimum",
+    "aturan_seri_berurutan": ["jumlah parameter jaringan lebih kecil", "learning_rate lebih kecil", "epoch lebih sedikit", "urutan kandidat"],
+    "berlaku_untuk": ["A", "B"]
+  },
+  "lanjutan": "kandidat.jsonl untuk kandidat selesai; checkpoint_{konf}_k{i}_terakhir.pt (model, optimizer, epoch, riwayat) untuk melanjutkan kandidat yang terputus"
+}

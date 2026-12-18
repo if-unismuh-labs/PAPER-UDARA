@@ -1,0 +1,21 @@
+{
+  "dokumen": "kebijakan sensitivitas radius 100 km",
+  "ditulis": "2026-12-17, sebelum skor apa pun pada data 100 km dihitung atau dibaca",
+  "dasar_protokol": "v4 §0: r = 100 km adalah sensitivitas; v4 §1-§5 dan v5 berlaku identik untuk 100 km (episode, xi, blok kontrol, klaster hubung 50 km). Kebijakan hiperparameter lintas-radius belum ditetapkan protokol -> keputusan di bawah.",
+  "keputusan_hiperparameter": "TIDAK ada tuning pada 100 km. Setiap algoritma memakai konfigurasi terpilih pada 50 km (termasuk jumlah iterasi/epoch hasil early stopping 50 km), lalu dilatih ulang pada data latih 100 km. Validasi 2023 100 km hanya dipakai untuk evaluasi.",
+  "konfigurasi_dipakai": {
+    "Ridge": "results/eksperimen_ridge_v1/model_ridge_{A,B}.joblib -> alpha A = 100, B = 3162.27766; imputasi median + standardisasi fit ulang pada latih 100 km",
+    "LightGBM (hasil tuning)": "results/eksperimen_lightgbm_v1/tuning.csv baris terpilih: A L2/255/1000/93 iterasi; B L1/63/100/2736 iterasi; parameter tetap dari konfigurasi.json",
+    "XGBoost": "results/eksperimen_xgboost_v1/konfigurasi_terpilih.json: A depth 10/mcw 100/lambda 1/46 iterasi; B sama dengan 186 iterasi",
+    "Random Forest": "results/eksperimen_rf_v1/konfigurasi_terpilih.json (dibaca saat skrip dijalankan)",
+    "MLP": "results/eksperimen_mlp_v1/konfigurasi_terpilih.json: arsitektur, learning rate, dan jumlah epoch = epoch terbaik 50 km; tanpa early stopping"
+  },
+  "data": "results/dataset_v1/latih/r100_*.parquet (episode_geser + acak + kontrol, dedup kunci (block_id, t_gmt) dengan aturan yang sama); validasi results/dataset_v1/validasi/r100_{protokol,kontrol}.parquet; fitur tetangga dihitung dalam 100 km (sudah ada di berkas)",
+  "penyebut": "diambil dari data 100 km; acuan v4: 37.270 entri, 35.222 entri xi = 1, 20.833 blok kontrol",
+  "perbandingan": [
+    "(i) seluruh sampel layak pada tiap radius (penyebut masing-masing)",
+    "(ii) sampel bersama: entri (block_id, episode_id, posisi) dengan xi = 1 pada kedua radius, diagregasi per episode; dilaporkan terpisah menurut pasangan label lokal/regional (tetap lokal, tetap regional, lokal->regional, regional->lokal)",
+    "(iii) blok kontrol bersama (block_id identik pada kedua radius), bila ada"
+  ],
+  "seed": 20261217
+}
