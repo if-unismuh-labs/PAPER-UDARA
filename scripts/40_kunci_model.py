@@ -50,9 +50,13 @@ def main():
                 paths = MT.path_artefak_50km(algo, k) if r == 50 else \
                     MT.path_artefak_dir(R / "sensitivitas_r100_v1/model", algo, k)
                 res = MT.prediksi_resid(algo, k, paths, val, fitur[k])
+                res2 = MT.prediksi_resid(algo, k, paths, val, fitur[k])
+                d_ulang = float(np.abs(res - res2).max())
+                # prediksi tersimpan dihitung dengan urutan baris lain; BLAS dapat berbeda di digit terakhir (~1e-14)
                 dmax = float(np.abs(val.li.to_numpy(np.float64) + res - tersimpan[f"yhat_{algo}{k}"].to_numpy()).max())
-                cek.append({"r_km": r, "metode": f"{algo}{k}", "selisih_maks_vs_prediksi_validasi_tersimpan": dmax})
-                assert dmax == 0.0, (r, algo, k, dmax)
+                cek.append({"r_km": r, "metode": f"{algo}{k}", "selisih_maks_muat_ulang_dua_kali": d_ulang,
+                            "selisih_maks_vs_prediksi_validasi_tersimpan": dmax, "toleransi": 1e-9})
+                assert d_ulang == 0.0 and dmax < 1e-9, (r, algo, k, d_ulang, dmax)
                 baris.append({"r_km": r, "algoritma": algo, "konfigurasi": k, "n_fitur": len(fitur[k]),
                               "fitur": fitur[k], "hiperparameter": cfg50[(algo, k)],
                               "artefak": {n: rel(p) for n, p in paths.items()},
