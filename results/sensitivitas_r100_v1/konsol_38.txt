@@ -1,0 +1,41 @@
+07:43:05 mulai; kebijakan sha256 1882eaf65aeebf883bf5bd4ff8afb6b61b84dacc93191de1d3e1a6f4297d12ec
+07:43:26 latih r100: 3,597,690 -> 3,590,418 baris (7,272 salinan identik dibuang)
+07:43:29 validasi r100 protokol: 511,932 baris entri -> 509,406 jam fisik unik
+07:43:30 validasi r100 kontrol: 291,498 baris entri -> 291,498 jam fisik unik
+07:43:30 Ridge A: latih ulang dengan konfigurasi 50 km {'alpha': 100.0}
+07:43:37 Ridge A: selesai (7 s)
+07:43:37 Ridge B: latih ulang dengan konfigurasi 50 km {'alpha': 3162.27766}
+07:43:52 Ridge B: selesai (14 s)
+07:43:52 LGBM A: latih ulang dengan konfigurasi 50 km {'learning_rate': 0.05, 'feature_fraction': 0.8, 'bagging_fraction': 1.0, 'bagging_freq': 0, 'lambda_l2': 1.0, 'max_bin': 255, 'max_depth': -1, 'num_threads': 16, 'deterministic': True, 'force_row_wise': True, 'seed': 20261217, 'verbosity': -1, 'metric': 'None', 'objective': 'regression', 'num_leaves': 255, 'min_data_in_leaf': 1000, 'iterasi': 93}
+07:44:01 LGBM A: selesai (8 s)
+07:44:01 LGBM B: latih ulang dengan konfigurasi 50 km {'learning_rate': 0.05, 'feature_fraction': 0.8, 'bagging_fraction': 1.0, 'bagging_freq': 0, 'lambda_l2': 1.0, 'max_bin': 255, 'max_depth': -1, 'num_threads': 16, 'deterministic': True, 'force_row_wise': True, 'seed': 20261217, 'verbosity': -1, 'metric': 'None', 'objective': 'regression_l1', 'num_leaves': 63, 'min_data_in_leaf': 100, 'iterasi': 2736}
+07:48:40 LGBM B: selesai (264 s)
+07:48:40 XGB A: latih ulang dengan konfigurasi 50 km {'kandidat': 4, 'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0, 'iterasi': 46, 'objective': 'reg:squarederror', 'tree_method': 'hist', 'device': 'cpu', 'nthread': 16, 'seed': 20261217, 'learning_rate': 0.05, 'subsample': 1.0, 'colsample_bytree': 0.8, 'max_bin': 256, 'disable_default_eval_metric': 1, 'verbosity': 0}
+07:48:48 XGB A: selesai (8 s)
+07:48:48 XGB B: latih ulang dengan konfigurasi 50 km {'kandidat': 4, 'max_depth': 10, 'min_child_weight': 100, 'reg_lambda': 1.0, 'iterasi': 186, 'objective': 'reg:squarederror', 'tree_method': 'hist', 'device': 'cpu', 'nthread': 16, 'seed': 20261217, 'learning_rate': 0.05, 'subsample': 1.0, 'colsample_bytree': 0.8, 'max_bin': 256, 'disable_default_eval_metric': 1, 'verbosity': 0}
+07:49:17 XGB B: selesai (28 s)
+07:49:17 RF A: latih ulang dengan konfigurasi 50 km {'min_samples_leaf': 20, 'max_features': 0.33, 'n_estimators': 150, 'max_samples': 0.5, 'bootstrap': True, 'criterion': 'squared_error', 'max_depth': None, 'n_jobs': 16, 'random_state': 20261217}
+07:52:54 RF A: selesai (189 s)
+07:52:54 RF B: latih ulang dengan konfigurasi 50 km {'min_samples_leaf': 20, 'max_features': 0.33, 'n_estimators': 150, 'max_samples': 0.5, 'bootstrap': True, 'criterion': 'squared_error', 'max_depth': None, 'n_jobs': 16, 'random_state': 20261217}
+08:00:24 RF B: selesai (418 s)
+08:00:24 MLP A: latih ulang dengan konfigurasi 50 km {'kandidat': 3, 'lapisan_tersembunyi': [512, 256, 128], 'learning_rate': 0.0003, 'epoch': 1, 'n_parameter': 175617, 'n_masukan': 21, 'aktivasi': 'ReLU', 'dropout': 0.0, 'optimizer': 'AdamW', 'weight_decay': 1e-05, 'loss': 'MSE (L2, selaras Ridge/XGBoost)', 'batch_size': 4096, 'epoch_maksimum': 40, 'kesabaran_epoch': 6, 'acak_batch': 'permutasi per epoch dari torch.Generator(seed + epoch)', 'threads': 16, 'deterministik': 'torch.use_deterministic_algorithms(True)', 'dtype': 'float32', 'seed': 20261217}
+08:00:45     MLP A epoch 1/1 loss 0.8999
+08:00:46 MLP A: selesai (20 s)
+08:00:46 MLP B: latih ulang dengan konfigurasi 50 km {'kandidat': 3, 'lapisan_tersembunyi': [512, 256, 128], 'learning_rate': 0.0003, 'epoch': 5, 'n_parameter': 184833, 'n_masukan': 39, 'aktivasi': 'ReLU', 'dropout': 0.0, 'optimizer': 'AdamW', 'weight_decay': 1e-05, 'loss': 'MSE (L2, selaras Ridge/XGBoost)', 'batch_size': 4096, 'epoch_maksimum': 40, 'kesabaran_epoch': 6, 'acak_batch': 'permutasi per epoch dari torch.Generator(seed + epoch)', 'threads': 16, 'deterministik': 'torch.use_deterministic_algorithms(True)', 'dtype': 'float32', 'seed': 20261217}
+08:01:14     MLP B epoch 1/5 loss 0.6844
+08:01:29     MLP B epoch 2/5 loss 0.6347
+08:01:43     MLP B epoch 3/5 loss 0.6073
+08:01:57     MLP B epoch 4/5 loss 0.5834
+08:02:12     MLP B epoch 5/5 loss 0.5644
+08:02:14 MLP B: selesai (85 s)
+08:02:14 Ridge A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:14 Ridge B: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:15 LGBM A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:24 LGBM B: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:24 XGB A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:25 XGB B: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:02:51 RF A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:03:23 RF B: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:03:24 MLP A: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:03:26 MLP B: reproduksi model dimuat ulang, selisih maksimum = 0.0
+08:03:27 selesai

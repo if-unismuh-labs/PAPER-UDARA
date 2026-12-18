@@ -1,0 +1,46 @@
+{
+  "periode": "validasi",
+  "r_km": 100,
+  "penyebut_acuan_protokol": [
+    37270,
+    35222,
+    20833
+  ],
+  "prediksi": "results/sensitivitas_r100_v1/prediksi_gabungan_validasi_r100.parquet",
+  "sha256_prediksi": "5d2f7eb99b2bb7c26bb6324c2ab1b2893daf4ce2ec5734fce00a938bddb0d8fa",
+  "skrip_evaluasi": "scripts/evaluasi_puncak.py",
+  "sha256_skrip_evaluasi_aktual": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+  "sha256_v4_par7": "4527ff6075c2708f53b285f840ea0b6e45d79ef80410e0280203f3e992495a77",
+  "sha256_v5_adendum_par8": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+  "cocok_v4": false,
+  "cocok_v5_adendum": true,
+  "asal_versi": "jelas: identik dengan hash adendum v5 §8",
+  "dampak_pada_fungsi_metrik": "belum terverifikasi: adendum v5 §8 menyatakan perubahan hanya menambah periode uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi v4 (4527ff…) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang kedua tambahan itu tidak menghasilkan hash v4",
+  "status_metrik_bergantung_skrip_evaluasi": "sementara",
+  "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
+  "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
+  "sha256_skrip_31": "fcb2d69877a0b5f4c36cf453ba47fe08331a4d4177eee7122f1230791ac737bb",
+  "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+  "sha256_data": {
+    "r100_protokol.parquet": "4c35d4b7a6d03377a0a5ac3c1a29785ac763a104d012dc606f17de2493f8220a",
+    "r100_kontrol.parquet": "c1d83e331053d60272f0a4675da5426c0d125244d03633b0558892d8f8d07b19"
+  },
+  "metode": [
+    "LI",
+    "IDW",
+    "RidgeA",
+    "RidgeB",
+    "LGBMA",
+    "LGBMB",
+    "XGBA",
+    "XGBB",
+    "RFA",
+    "RFB",
+    "MLPA",
+    "MLPB"
+  ],
+  "catatan": {
+    "metrik_per_jam.csv": "tidak (dihitung di skrip 31)",
+    "perbandingan_utama.csv": "ya (kolom puncak dan FAR)"
+  }
+}

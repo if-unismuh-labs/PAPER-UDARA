@@ -1,0 +1,162 @@
+                       metrik                             unit_1   n_1          unit_2         n_2
+     MAE/RMSE per jam (utama)           blok fisik unik protokol 37145             jam 509406.0000
+MAE/RMSE per jam blok kontrol                       blok kontrol 20833             jam 291498.0000
+   puncak per episode (utama) episode unik dengan >=1 entri xi=1  4352      entri xi=1  35222.0000
+     puncak per episode lokal                            episode  1856      entri xi=1  15080.0000
+  puncak per episode regional                            episode  2496      entri xi=1  20142.0000
+ puncak per entri (pelengkap)                         entri xi=1 35222 entri L/R total  37270.0000
+     sensitivitas y_maks_blok                    blok fisik unik 37145               -         NaN
+            alarm palsu (FAR)                       blok kontrol 20833         stasiun    632.0000
+
+                            0        1        2        3        4        5        6        7        8        9        10       11
+metode                      LI      IDW   RidgeA   RidgeB    LGBMA    LGBMB     XGBA     XGBB      RFA      RFB     MLPA     MLPB
+MAE_rata_blok          16.1102  13.6451  15.6460  11.2104  14.2343  10.2875  14.3744  10.3840  13.9580  10.2928  14.1619  10.3716
+RMSE_rata_blok         20.6691  17.5261  20.0147  14.7310  18.3823  13.9197  18.5746  13.8554  18.0978  13.7586  18.3432  13.8726
+E_mag_ep               33.8149  26.2671  31.7798  22.4802  28.4531  21.5755  29.0299  20.4262  27.8111  20.6334  28.2296  20.6331
+bias_ep               -33.5531 -21.6344 -31.2418 -20.0271 -27.3015 -19.5602 -28.1891 -17.2043 -26.5889 -17.9649 -26.7503 -17.8727
+E_time_ep               5.0968   1.9576   4.5961   2.2941   3.4181   2.0285   3.7425   2.0400   3.4910   2.1004   3.3934   2.0039
+E_dur_ep                3.7316   2.5646   3.5028   2.2610   2.9910   1.8917   3.1126   1.8828   2.9361   1.9202   3.0999   1.9435
+MR_ep                   0.5346   0.3743   0.4481   0.2745   0.3226   0.2104   0.3628   0.1861   0.3154   0.1978   0.3621   0.2094
+E_mag_ep_lokal         38.2842  41.0115  35.9865  33.2608  31.9252  30.5250  33.0726  28.7638  31.7918  29.9320  32.4107  29.4341
+MR_ep_lokal             0.7546   0.8169   0.6658   0.6020   0.4917   0.4606   0.5566   0.4084   0.4840   0.4344   0.5444   0.4515
+E_mag_ep_regional      30.4915  15.3033  28.6517  14.4639  25.8712  14.9208  26.0237  14.2265  24.8511  13.7191  25.1206  14.0888
+MR_ep_regional          0.3710   0.0451   0.2863   0.0309   0.1968   0.0244   0.2186   0.0208   0.1901   0.0218   0.2265   0.0294
+E_mag_entri            34.6910  26.5086  32.6618  22.8404  29.3457  21.9749  29.9325  20.8221  28.6672  21.0163  28.9878  20.9977
+MR_entri                0.5367   0.3722   0.4604   0.2783   0.3335   0.2136   0.3741   0.1893   0.3265   0.2009   0.3708   0.2120
+n_alarm_palsu               19       44       21       24       93       33       57       53       93       49       59       42
+FAR                     0.0009   0.0021   0.0010   0.0012   0.0045   0.0016   0.0027   0.0025   0.0045   0.0024   0.0028   0.0020
+FAR_persen              0.0912   0.2112   0.1008   0.1152   0.4464   0.1584   0.2736   0.2544   0.4464   0.2352   0.2832   0.2016
+MAE_rata_blok_kontrol   2.3459   2.4029   3.0976   2.3217   2.5274   1.8007   2.5506   1.9861   2.4970   1.9553   2.5344   1.9912
+
+model               tipe   metrik  n_episode  n_entri   rata_A   rata_B  selisih_rata_A_min_B  selisih_median_A_min_B  porsi_B_lebih_kecil  porsi_seri  porsi_A_lebih_kecil
+Ridge              semua    E_mag       4352    35222  31.7798  22.4802                9.2996                  5.2532               0.8006      0.0000               0.1994
+Ridge              semua bias_mag       4352    35222 -31.2418 -20.0271              -11.2147                 -6.9679               0.1705      0.0000               0.8295
+Ridge              semua   E_time       4352    35222   4.5961   2.2941                2.3020                  2.2222               0.8911      0.0365               0.0724
+Ridge              semua    E_dur       4352    35222   3.5028   2.2610                1.2418                  0.7500               0.6661      0.1583               0.1756
+Ridge              semua terlewat       4352    35222   0.4481   0.2745                0.1737                  0.1111               0.5060      0.3798               0.1142
+Ridge              lokal    E_mag       1856    15080  35.9865  33.2608                2.7257                  1.4735               0.6385      0.0000               0.3615
+Ridge              lokal bias_mag       1856    15080 -35.7108 -32.5242               -3.1867                 -1.5403               0.3696      0.0000               0.6304
+Ridge              lokal   E_time       1856    15080   4.5188   2.7328                1.7860                  1.5556               0.8330      0.0501               0.1169
+Ridge              lokal    E_dur       1856    15080   3.6048   3.2923                0.3125                  0.0000               0.4574      0.2161               0.3265
+Ridge              lokal terlewat       1856    15080   0.6658   0.6020                0.0638                  0.0000               0.3260      0.4079               0.2662
+Ridge           regional    E_mag       2496    20142  28.6517  14.4639               14.1878                  8.8192               0.9211      0.0000               0.0789
+Ridge           regional bias_mag       2496    20142 -27.9186 -10.7343              -17.1843                -10.9496               0.0224      0.0000               0.9776
+Ridge           regional   E_time       2496    20142   4.6535   1.9678                2.6857                  2.6667               0.9343      0.0264               0.0393
+Ridge           regional    E_dur       2496    20142   3.4270   1.4942                1.9329                  1.8889               0.8213      0.1154               0.0633
+Ridge           regional terlewat       2496    20142   0.2863   0.0309                0.2554                  0.1667               0.6398      0.3590               0.0012
+Ridge regional_min_lokal    E_mag       4352    35222      NaN      NaN               11.4621                     NaN                  NaN         NaN                  NaN
+ LGBM              semua    E_mag       4352    35222  28.4531  21.5755                6.8776                  3.5280               0.7576      0.0000               0.2424
+ LGBM              semua bias_mag       4352    35222 -27.3015 -19.5602               -7.7414                 -3.9204               0.2633      0.0000               0.7367
+ LGBM              semua   E_time       4352    35222   3.4181   2.0285                1.3896                  1.1548               0.7277      0.0476               0.2247
+ LGBM              semua    E_dur       4352    35222   2.9910   1.8917                1.0993                  0.6667               0.6659      0.1071               0.2270
+ LGBM              semua terlewat       4352    35222   0.3226   0.2104                0.1121                  0.0000               0.4536      0.4097               0.1367
+ LGBM              lokal    E_mag       1856    15080  31.9252  30.5250                1.4003                  0.6947               0.5673      0.0000               0.4327
+ LGBM              lokal bias_mag       1856    15080 -30.9952 -29.7969               -1.1983                 -0.4282               0.4617      0.0000               0.5383
+ LGBM              lokal   E_time       1856    15080   2.9424   2.4440                0.4984                  0.2222               0.5474      0.0690               0.3836
+ LGBM              lokal    E_dur       1856    15080   2.9377   2.7903                0.1473                  0.0000               0.4483      0.1298               0.4219
+ LGBM              lokal terlewat       1856    15080   0.4917   0.4606                0.0311                  0.0000               0.3103      0.3836               0.3060
+ LGBM           regional    E_mag       2496    20142  25.8712  14.9208               10.9504                  6.3988               0.8990      0.0000               0.1010
+ LGBM           regional bias_mag       2496    20142 -24.5549 -11.9482              -12.6067                 -7.3663               0.1158      0.0000               0.8842
+ LGBM           regional   E_time       2496    20142   3.7718   1.7195                2.0523                  2.0000               0.8618      0.0317               0.1066
+ LGBM           regional    E_dur       2496    20142   3.0306   1.2235                1.8071                  1.7778               0.8277      0.0901               0.0821
+ LGBM           regional terlewat       2496    20142   0.1968   0.0244                0.1724                  0.1111               0.5601      0.4291               0.0108
+ LGBM regional_min_lokal    E_mag       4352    35222      NaN      NaN                9.5501                     NaN                  NaN         NaN                  NaN
+  XGB              semua    E_mag       4352    35222  29.0299  20.4262                8.6037                  4.8115               0.8601      0.0000               0.1399
+  XGB              semua bias_mag       4352    35222 -28.1891 -17.2043              -10.9847                 -6.1571               0.1140      0.0000               0.8860
+  XGB              semua   E_time       4352    35222   3.7425   2.0400                1.7024                  1.5556               0.8001      0.0414               0.1585
+  XGB              semua    E_dur       4352    35222   3.1126   1.8828                1.2298                  0.8889               0.7114      0.1335               0.1551
+  XGB              semua terlewat       4352    35222   0.3628   0.1861                0.1767                  0.1111               0.5487      0.4035               0.0478
+  XGB              lokal    E_mag       1856    15080  33.0726  28.7638                4.3088                  2.9446               0.7926      0.0000               0.2074
+  XGB              lokal bias_mag       1856    15080 -32.4607 -27.5678               -4.8929                 -3.1705               0.2047      0.0000               0.7953
+  XGB              lokal   E_time       1856    15080   3.4054   2.3842                1.0212                  0.7778               0.6886      0.0636               0.2478
+  XGB              lokal    E_dur       1856    15080   3.1551   2.6664                0.4887                  0.1429               0.5690      0.1859               0.2452
+  XGB              lokal terlewat       1856    15080   0.5566   0.4084                0.1482                  0.0000               0.4925      0.3987               0.1088
+  XGB           regional    E_mag       2496    20142  26.0237  14.2265               11.7973                  6.9407               0.9103      0.0000               0.0897
+  XGB           regional bias_mag       2496    20142 -25.0127  -9.4982              -15.5145                 -9.5307               0.0465      0.0000               0.9535
+  XGB           regional   E_time       2496    20142   3.9931   1.7841                2.2090                  2.1429               0.8830      0.0248               0.0921
+  XGB           regional    E_dur       2496    20142   3.0810   1.3002                1.7808                  1.7778               0.8173      0.0946               0.0881
+  XGB           regional terlewat       2496    20142   0.2186   0.0208                0.1978                  0.1111               0.5905      0.4071               0.0024
+  XGB regional_min_lokal    E_mag       4352    35222      NaN      NaN                7.4885                     NaN                  NaN         NaN                  NaN
+   RF              semua    E_mag       4352    35222  27.8111  20.6334                7.1776                  3.5161               0.7677      0.0000               0.2323
+   RF              semua bias_mag       4352    35222 -26.5889 -17.9649               -8.6239                 -4.0816               0.2394      0.0000               0.7606
+   RF              semua   E_time       4352    35222   3.4910   2.1004                1.3906                  1.1667               0.7245      0.0483               0.2273
+   RF              semua    E_dur       4352    35222   2.9361   1.9202                1.0158                  0.5714               0.6482      0.1153               0.2364
+   RF              semua terlewat       4352    35222   0.3154   0.1978                0.1177                  0.0000               0.4577      0.4173               0.1250
+   RF              lokal    E_mag       1856    15080  31.7918  29.9320                1.8598                  0.7571               0.5841      0.0000               0.4159
+   RF              lokal bias_mag       1856    15080 -30.8982 -28.9224               -1.9758                 -0.4947               0.4423      0.0000               0.5577
+   RF              lokal   E_time       1856    15080   3.0191   2.5101                0.5090                  0.3333               0.5641      0.0598               0.3761
+   RF              lokal    E_dur       1856    15080   2.9189   2.7414                0.1775                  0.0000               0.4504      0.1277               0.4219
+   RF              lokal terlewat       1856    15080   0.4840   0.4344                0.0496                  0.0000               0.3357      0.3788               0.2856
+   RF           regional    E_mag       2496    20142  24.8511  13.7191               11.1319                  6.1639               0.9042      0.0000               0.0958
+   RF           regional bias_mag       2496    20142 -23.3845  -9.8171              -13.5674                 -7.6320               0.0885      0.0000               0.9115
+   RF           regional   E_time       2496    20142   3.8419   1.7958                2.0461                  2.0000               0.8438      0.0397               0.1166
+   RF           regional    E_dur       2496    20142   2.9488   1.3096                1.6392                  1.5556               0.7953      0.1062               0.0986
+   RF           regional terlewat       2496    20142   0.1901   0.0218                0.1683                  0.1111               0.5485      0.4459               0.0056
+   RF regional_min_lokal    E_mag       4352    35222      NaN      NaN                9.2721                     NaN                  NaN         NaN                  NaN
+  MLP              semua    E_mag       4352    35222  28.2296  20.6331                7.5965                  3.7082               0.7985      0.0000               0.2015
+  MLP              semua bias_mag       4352    35222 -26.7503 -17.8727               -8.8776                 -4.0428               0.2316      0.0000               0.7684
+  MLP              semua   E_time       4352    35222   3.3934   2.0039                1.3895                  1.2222               0.7551      0.0487               0.1962
+  MLP              semua    E_dur       4352    35222   3.0999   1.9435                1.1564                  0.7778               0.7063      0.1239               0.1698
+  MLP              semua terlewat       4352    35222   0.3621   0.2094                0.1527                  0.1111               0.5175      0.3886               0.0940
+  MLP              lokal    E_mag       1856    15080  32.4107  29.4341                2.9766                  1.3779               0.6659      0.0000               0.3341
+  MLP              lokal bias_mag       1856    15080 -31.3526 -28.0871               -3.2655                 -1.1655               0.3723      0.0000               0.6277
+  MLP              lokal   E_time       1856    15080   3.0441   2.3475                0.6966                  0.5000               0.6212      0.0695               0.3093
+  MLP              lokal    E_dur       1856    15080   3.1307   2.8015                0.3292                  0.1111               0.5426      0.1471               0.3103
+  MLP              lokal terlewat       1856    15080   0.5444   0.4515                0.0929                  0.0000               0.4165      0.3788               0.2047
+  MLP           regional    E_mag       2496    20142  25.1206  14.0888               11.0318                  6.0297               0.8970      0.0000               0.1030
+  MLP           regional bias_mag       2496    20142 -23.3280 -10.2774              -13.0506                 -6.9988               0.1270      0.0000               0.8730
+  MLP           regional   E_time       2496    20142   3.6531   1.7484                1.9047                  1.7778               0.8546      0.0333               0.1122
+  MLP           regional    E_dur       2496    20142   3.0771   1.3056                1.7715                  1.7500               0.8281      0.1066               0.0653
+  MLP           regional terlewat       2496    20142   0.2265   0.0294                0.1971                  0.1111               0.5925      0.3958               0.0116
+  MLP regional_min_lokal    E_mag       4352    35222      NaN      NaN                8.0552                     NaN                  NaN         NaN                  NaN
+
+Empty DataFrame
+Columns: []
+Index: []
+
+{
+ "periode": "validasi",
+ "r_km": 100,
+ "penyebut_acuan_protokol": [
+  37270,
+  35222,
+  20833
+ ],
+ "prediksi": "results/sensitivitas_r100_v1/prediksi_gabungan_validasi_r100.parquet",
+ "sha256_prediksi": "5d2f7eb99b2bb7c26bb6324c2ab1b2893daf4ce2ec5734fce00a938bddb0d8fa",
+ "skrip_evaluasi": "scripts/evaluasi_puncak.py",
+ "sha256_skrip_evaluasi_aktual": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+ "sha256_v4_par7": "4527ff6075c2708f53b285f840ea0b6e45d79ef80410e0280203f3e992495a77",
+ "sha256_v5_adendum_par8": "6a5a36972c52ae8e98e42597c39a851dc05c4b2ea57cc99faa36331f947a1cf7",
+ "cocok_v4": false,
+ "cocok_v5_adendum": true,
+ "asal_versi": "jelas: identik dengan hash adendum v5 \u00a78",
+ "dampak_pada_fungsi_metrik": "belum terverifikasi: adendum v5 \u00a78 menyatakan perubahan hanya menambah periode uji dan argumen pemilihan periode (tidak menyebut fungsi metrik); berkas versi v4 (4527ff\u2026) tidak tersedia untuk dibandingkan, dan rekonstruksi dengan membuang kedua tambahan itu tidak menghasilkan hash v4",
+ "status_metrik_bergantung_skrip_evaluasi": "sementara",
+ "bergantung_skrip_evaluasi": "metrik puncak (bias, E_mag, E_time, E_dur, MR), sensitivitas, FAR",
+ "tidak_bergantung": "MAE/RMSE per jam (dihitung langsung di skrip 31)",
+ "sha256_skrip_31": "fcb2d69877a0b5f4c36cf453ba47fe08331a4d4177eee7122f1230791ac737bb",
+ "bootstrap_klaster": "TIDAK dihitung: peta klaster results/kelayakan_v4/validasi/klaster_episode.parquet tidak tersedia",
+ "sha256_data": {
+  "r100_protokol.parquet": "4c35d4b7a6d03377a0a5ac3c1a29785ac763a104d012dc606f17de2493f8220a",
+  "r100_kontrol.parquet": "c1d83e331053d60272f0a4675da5426c0d125244d03633b0558892d8f8d07b19"
+ },
+ "metode": [
+  "LI",
+  "IDW",
+  "RidgeA",
+  "RidgeB",
+  "LGBMA",
+  "LGBMB",
+  "XGBA",
+  "XGBB",
+  "RFA",
+  "RFB",
+  "MLPA",
+  "MLPB"
+ ],
+ "catatan": {
+  "metrik_per_jam.csv": "tidak (dihitung di skrip 31)",
+  "perbandingan_utama.csv": "ya (kolom puncak dan FAR)"
+ }
+}

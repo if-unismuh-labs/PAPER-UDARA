@@ -1,0 +1,11 @@
+tipe,episode_id,block_id,algoritma_acuan,delta_E_mag,median_delta_tipe,n_kandidat,aturan
+lokal,42-003-0064|3867,42-003-0064|3861|24,LGBMB,0.6897326932036449,0.6947326540534426,1505,"rekonstruksi dipilih dengan aturan tetap (bukan dipilih manual):
+  untuk tiap tipe (lokal, regional): kandidat = episode dengan entri xi = 1 berposisi puncak_tengah dan L = 24;
+  algoritma acuan = algoritma (A/B) dengan MAE per jam rata-rata blok terendah pada konfigurasi B;
+  dipilih episode yang Δ E_mag (A - B) algoritma acuan paling dekat dengan median Δ tipe tersebut di antara kandidat;
+  bila seri, episode_id terkecil (urutan leksikografis)."
+regional,27-137-7554|4676,27-137-7554|4664|24,LGBMB,6.3932830498876365,6.398778808505906,1987,"rekonstruksi dipilih dengan aturan tetap (bukan dipilih manual):
+  untuk tiap tipe (lokal, regional): kandidat = episode dengan entri xi = 1 berposisi puncak_tengah dan L = 24;
+  algoritma acuan = algoritma (A/B) dengan MAE per jam rata-rata blok terendah pada konfigurasi B;
+  dipilih episode yang Δ E_mag (A - B) algoritma acuan paling dekat dengan median Δ tipe tersebut di antara kandidat;
+  bila seri, episode_id terkecil (urutan leksikografis)."
